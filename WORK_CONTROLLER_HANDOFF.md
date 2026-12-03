@@ -7,6 +7,12 @@
 
 ---
 
+## CURRENT OVERRIDE — 03.12.2026 — REGISTERED „КАРТА“ ОДОБРЕНА ЛОГИЧЕСКИ
+
+Owner одобри ограничената роля на registered `Карта`: избор на canonical място и най-много един релевантен threshold-passed community aggregate, без свободен каталог на хора или нови статистически филтри. Master §128 е действащият договор; `review/registered-map-logic.md` е анализът. Няма одобрение на точен copy, prototype, backend или production. Първият `За теб` остава одобрен по §127.
+
+**CURRENT PRODUCT NEXT:** одитирай `Хора` по вече одобрените §§71, 74, 76, 80–81, без да искаш повторно решение за accepted-only и основната структура. Изведи само действително незатворения user flow/state за едно Owner решение, после `Ти` и requests/Travel/recovery по §124. Логическата цялост е преди финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
+
 ## CURRENT OVERRIDE — 03.12.2026 — ПЪРВИ „ЗА ТЕБ“ ОДОБРЕН ЛОГИЧЕСКИ
 
 Owner одобри first-entry `За теб` по Master §127 след WORK одит на `review/for-you-first-entry-logic.md`. Ред: `Чака теб` за входящо действие → активна нужда/Travel и конкретна възможност → допустим човек → честен no-result и `Посочи нужда` (§§87, 125–126). Публичният диапазон не обещава contactable човек. Изходяща изпратена заявка е статус, не `Чака теб`. Двете открити demo разминавания са поправени в `prototype-for-you-need-review.html` само в `work/registered-onboarding-review`; demo не доказва backend gates или mobile visual PASS.
