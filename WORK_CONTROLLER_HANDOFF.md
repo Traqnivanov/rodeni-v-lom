@@ -7,17 +7,17 @@
 
 ---
 
-## CURRENT OVERRIDE — 03.12.2026 — §131 ОДОБРЕН, NEXT ЛИЧНО „ПЪТУВАМ“
+## CURRENT OVERRIDE — 03.12.2026 — §132 ОДОБРЕН, NEXT REQUEST LIFECYCLE
 
-Owner одобри с „Да“ ограниченото permission предложение; Master §131 е договорът. След успешно общо OFF новите обикновени inbound заявки спират. Получените pending остават за изрично приемане/отказ през приложимите safety gates; accepted връзки, допустим чат, собствен outbound и eligible aggregates остават. Travel-help permission (§73) е отделно, управлява се при пътуването и границата се обяснява при OFF. Error/unknown write не е success; действителният запис се сверява. Пълният request lifecycle е отделен следващ договор.
+Owner одобри с „Да продължи“ ограниченото предложение за промяна на активно `Пътувам`; Master §132 е договорът. Нов маршрут/дата след преглед и изрично потвърждение; човек потвърждава отново дали предлага помощ по новото пътуване. Предишното действа до успех само ако още е валидно. Зависимите предложения/неприети заявки се преоценяват; невалидните приключват без пренасочване. Cancel/expiry спира нови предложения; accepted връзки/допустим чат остават. Error/unknown write не е success, retry не дублира пътуване.
 
-§130 остава одобрен с предходното „Ок така“: canonical редакция/потвърждение на Корен/Сега; scoped преоценка, public snapshot по-късно, Guidance/Travel и accepted връзките остават, старите предложения/неизпратени заявки се проверяват, expired Current не се възкресява при failed save. По-ранното handoff „Ок“ не е било approval.
+§§130–131 остават валидни: промяна на Корен/Сега не пренаписва Guidance/Travel или accepted отношения; стари предложения се проверяват; expired Current не се възкресява. Успешно общо OFF спира нов обикновен inbound, но не отменя получени pending; Travel-help permission е отделно и границата се обяснява. Пълният request lifecycle е следващият договор.
 
-**CURRENT NEXT:** одит на лично `Пътувам` по §§72–73/75/77/80–81/87/88/130–131 и Dependency Map → едно предложение само за незатворения create/edit/permission/recovery преход → Owner решение. Не прегласувай вече одобрени полета, matching, отделно permission и expiry. После requests/Travel/recovery по зависимости и общ logical-completeness audit. Не започвай Screen 1 отначало.
+**CURRENT NEXT:** одит на изпратени requests при промяна/отпадане на основание и recovery по §§51–52/71/73/80/126–132 и Dependency Map → едно предложение за незатворения преход → Owner решение. Не прегласувай accepted-only чат, decline 90 дни, block, unordered pair или 5/24h. После оставащите Travel/contact/recovery зависимости и общ logical-completeness audit. Не започвай Screen 1 отначало.
 
-**Read order:** START_HERE изцяло → State §1B → Dependency Map → Master §§71–90/115–131 → този override и релевантните review анализи. Community полезност и доверие, логическа цялост преди visual polish (§124). Критерии: конкретна полза, актуален контекст, естествена уникалност без декорация, 3-second mobile clarity, privacy/safety/legal, лекота.
+**Read order:** START_HERE изцяло → State §1B → Dependency Map → Master §§71–90/115–132 и релевантните §§51–53 → този override и релевантните review анализи. Community полезност и доверие, логическа цялост преди visual polish (§124). Критерии: конкретна полза, актуален контекст, естествена уникалност без декорация, 3-second mobile clarity, privacy/safety/legal, лекота.
 
-**Граници:** само `work/registered-onboarding-review`; §§127–131 още не са promoted в main. Exact copy, prototype, backend/schema/RLS и production не са разрешени с логическото решение. Демо ≠ реални Auth/DB/RLS gates ≠ visual PASS. 360/390/412 и end-to-end QA остават задължителни преди promotion. Screen 1 `work/screen1-current` и frozen reference остават отделни. Без main/live/Supabase промени; историческият restore/view hotfix не е ново разрешение. Readiness/security/aggregate API/anon test остават OPEN.
+**Граници:** само `work/registered-onboarding-review`; §§127–132 още не са promoted в main. Exact copy, prototype, backend/schema/RLS и production не са разрешени с логическото решение. Демо ≠ реални Auth/DB/RLS gates ≠ visual PASS. 360/390/412 и end-to-end QA остават задължителни преди promotion. Screen 1 `work/screen1-current` и frozen reference остават отделни. Без main/live/Supabase промени; историческият restore/view hotfix не е ново разрешение. Readiness/security/aggregate API/anon test остават OPEN.
 
 
 ## CURRENT OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
