@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 03.12.2026 (review branch):** §§127–131 са логически одобрени за `За теб`, registered `Карта`, `Хора` empty/relationship, Root/Current редакция и permission transition. §132 допълва лично `Пътувам`: нов маршрут/дата след изрично потвърждение с повторен избор дали да има помощ; без мълчаливо пренасяне на travel permission; зависимите предложения/неприети заявки се преоценяват, невалидните приключват без пренасочване; cancel/expiry спира новите предложения; accepted/chat остават; retry не дублира пътуване. CURRENT NEXT: изпратени requests при промяна/отпадане на основание и recovery → оставащи зависимости → общ completeness audit (§124). Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
+> **CURRENT SYNC 03.12.2026 (review branch):** §§127–132 са логически одобрени за основните registered секции, Root/Current, permission и active Travel edit. §133 затваря pending request при отпаднало основание: преоценка преди accept, неактуалната приключва без пренасочване, не е decline и не създава сама 90 дни; стар отказ/block/outbound лимит остават; общо OFF само не отменя pending; concurrent/unknown резултат се сверява. Bounded audit: `review/community-logical-completeness-audit.md`. CURRENT NEXT: явен date window за Travel need („около коя дата“ §73), после login/session recovery review. Product gaps са отделни от implementation/visual/security QA gates. Review-only; не е promotion в main или backend/visual PASS.
 
 ## 1. Защо съществува този файл
 
@@ -168,7 +168,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Visibility ниво 2 | Registered stranger вижда кратка contextual card само при силна причина | не пълен профил; минимални полета; permissions/safety |
 | Visibility ниво 3 | Accepted connection отключва комуникация | не отключва автоматично телефон, email, точен адрес или всички данни |
 | `open_to_strangers` | Default OFF; управлява нов обикновен inbound contact; §131 успешно OFF не отменя получени pending и accepted; Travel-help permission остава отделно; unknown write се сверява | OFF остава в aggregate; outbound е възможен; accepted връзките остават |
-| Connection pair | Максимум една active relationship за unordered pair A+B | atomic backend enforcement при implementation |
+| Connection pair | Максимум една active relationship за unordered pair A+B; §133 отпаднало основание приключва pending без пренасочване; не е decline и не нулира pause/block/rate; concurrent accept проверява authoritative state | atomic backend enforcement при implementation |
 | Decline | 90 дни pause за същата двойка | след това нова заявка само при нова реална причина |
 | Block | Отделен safety механизъм; прекъсва discovery/contact | не е „Премахни от моите хора“; само blocker може да unblock |
 | Outbound limit | Максимум 5 нови outbound заявки за 24 часа във V1 | abuse prevention, atomic enforcement |
