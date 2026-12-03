@@ -10176,3 +10176,24 @@ R.E. проверява допустим accepted човек с реална Gui
 **Критерии / уникалност:** редакционната форма е стандартна. Собствената логика различава произход, настоящ живот, изрично намерение и взаимно приети връзки: промяна в едното не пренаписва останалите. Ползата е потвърден контекст → допустима полезна възможност, без фалшиво публично число или декоративен „жив“ индикатор. Четимост, един фокус, confirmation, contrast/focus/touch и 360/390/412 visual/flow остават недоказани QA gates.
 
 **CURRENT NEXT:** одит на `open_to_strangers` по §§71/73/77/80/81 и Dependency Map; едно предложение само за незатворения permission transition. После личното `Пътувам`, requests/Travel/recovery по зависимости и отделни Owner решения, общ logical-completeness audit, финален visual/end-to-end gate. Само `work/registered-onboarding-review`; без main/live/Supabase промени.
+
+# 131. [OWNER APPROVED][REGISTERED] „Ти“ — преход на разрешението за нови заявки
+
+**Дата:** 03.12.2026  
+**Origin / direction:** Owner; анализ и предложение: WORK CONTROLLER.  
+**Approved by:** Admin/Owner — „Да“ след ограниченото предложение за permission transition.  
+**Recorded by:** WORK CONTROLLER.  
+**Clarifies:** §§71/73/77/80/81; запазва §130.  
+**Статус:** одобрена логика; exact copy, visual/prototype, backend/schema/RLS, mobile PASS и production са отделни gates.
+
+Основата от §71 остава: `open_to_strangers` е default OFF. ON допуска нови обикновени входящи заявки само при достатъчно силна explainable причина и всички приложими eligibility/18+/relationship/block/decline/rate gates. Permission не е публичен чат или автоматично приемане. OFF не спира собствените допустими outbound заявки, eligible aggregate участие или accepted връзки и допустими чатове.
+
+**Одобрен transition:** успешното изключване спира новите обикновени входящи заявки. Вече получените pending заявки остават за изрично приемане или отказ; OFF не ги приема, отказва или изтрива автоматично. Това не е изключение от block/account/relationship и останалите приложими safety gates при действие. Пълният request lifecycle, включително промяна на основанието/изтичане, се затваря отделно; §131 решава само ефекта от превключването.
+
+Разрешението за доброволна помощ по конкретно пътуване (§73) е отделно и продължава да се управлява при това пътуване. Общото OFF не го отменя мълчаливо; при изключването човек ясно разбира границата и къде управлява travel разрешението. Travel permission допуска само заявки по съответното пътуване, не общ inbound и не заобикаля safety/relationship gates. Точният текст/интерфейс и lifecycle при редакция/отмяна/expiry на Travel остават отделни gates.
+
+При грешка няма фалшиво „Изключено“ или „Включено“. UI показва потвърденото състояние; при неизвестен резултат системата първо сверява действителния запис. Не се обещава успешно действие, докато не е потвърдено. Показване и изпращане отново проверяват приложимите gates; старо показана personal card не дава право за нова заявка след потвърдено OFF. Точният atomic enforcement/concurrency/retry модел е implementation gate.
+
+**Критерии / уникалност:** стандартен permission control, без самостоятелна уникалност. Ползата е предвидим достъп според контекста — общо свързване срещу помощ по конкретно пътуване — без загуба на accepted връзки. Естествената различимост е съгласуваният контекст и контрол, не украса. Mobile clarity, видима граница между двете разрешения, четимост/focus/touch/contrast и error/recovery се проверяват отделно на 360/390/412 px.
+
+**CURRENT NEXT:** одит на личното `Пътувам` по §§72–73/75/77/80–81/87/88/130–131 и Dependency Map; едно предложение само за незатворения create/edit/permission/recovery преход. Вече одобрените маршрут, дата, optional return/help, separate permission и expiry не се гласуват отначало. След това requests/Travel/recovery по зависимости, общ logical-completeness audit и финален visual/end-to-end gate (§124). Само `work/registered-onboarding-review`; без main/live/Supabase промени.
