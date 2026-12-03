@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 03.12.2026 (review branch):** §§127–130 са одобрени логически за `За теб`, registered `Карта`, `Хора` empty/relationship и Root/Current редакция през `Ти`. §131 затваря `open_to_strangers` transition: успешно OFF спира нов обикновен inbound; получените pending остават за изрично приемане/отказ през приложимите safety gates; accepted/outbound/aggregate правата остават; Travel-help permission е отделно и се обяснява при OFF; error/unknown write не е success. CURRENT NEXT: лично `Пътувам` → requests/Travel/recovery и общ completeness audit по §124. Lifecycle на изпратените requests и Travel edit/permission/expiry остават за отделните договори. Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
+> **CURRENT SYNC 03.12.2026 (review branch):** §§127–131 са логически одобрени за `За теб`, registered `Карта`, `Хора` empty/relationship, Root/Current редакция и permission transition. §132 допълва лично `Пътувам`: нов маршрут/дата след изрично потвърждение с повторен избор дали да има помощ; без мълчаливо пренасяне на travel permission; зависимите предложения/неприети заявки се преоценяват, невалидните приключват без пренасочване; cancel/expiry спира новите предложения; accepted/chat остават; retry не дублира пътуване. CURRENT NEXT: изпратени requests при промяна/отпадане на основание и recovery → оставащи зависимости → общ completeness audit (§124). Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
 
 ## 1. Защо съществува този файл
 
@@ -178,7 +178,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Private chat | Само при accepted relationship | основен вход „Хора“ → човек → „Пиши“; не е постоянен tab |
 | Messages indicator | В „Твоите хора“ може да има кратък индикатор за непрочетено | без preview feed на целия последен текст; privacy |
 | Report | Отделно действие при човек/връзка и вход към safety process | не е block; staff scope; audit; exceptional chat access само при case |
-| „Пътувам“ | Structured temporary context: От, До, дата/период, optional return и optional малка помощ | автоматично изтичане; не е постоянен профилен факт; управлява се през „Ти“ |
+| „Пътувам“ | Structured temporary context: От, До, дата/период, optional return и optional малка помощ; §132 edit потвърждава отново помощта, преоценява зависимите предложения/неприети заявки и затваря невалидните без пренасочване | автоматично изтичане; не е постоянен профилен факт; управлява се през „Ти“ |
 | „Търся човек, който пътува“ | Active need: От, До, около коя дата | не се пита публично какво точно трябва; стартира се през „За теб“ |
 | Travel matching | Маршрут → дата → допълнителна помощ → community context при равни кандидати | отделно travel permission; без превоз на хора |
 | Community Guidance | Информация, съвет и насока | не е платена услуга и не влиза автоматично в Services |
