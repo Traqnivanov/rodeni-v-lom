@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 03.12.2026 (review branch):** Master §§127–129 добавят одобрения first-entry `За теб` ред, registered `Карта` като избор на място + най-много един допустим aggregate без каталог на непознати, и `Хора` empty/relationship преход. Тези Owner решения имат предимство пред старите „идея“ и NEXT цитати по-долу. `review/you-context-change-logic.md` остава НЕодобрен WORK кандидат за `Ти`; не е contract. Главният процес е §124: логическа цялост преди финален visual QA. Актуалните точни NEXT/граници са в State §1B и handoff; review записите още не са promoted в `main`.
+> **CURRENT SYNC 03.12.2026 (review branch):** §§127–129 са одобрени логически за `За теб`, registered `Карта` и `Хора` empty/relationship. §130 вече одобрява Root/Current редакция през `Ти`: canonical избор/потвърждение, scoped преоценка, public snapshot по-късно, Guidance/Travel параметрите и accepted връзките остават; старите предложения/неизпратени заявки се преоценяват; expired Current не става актуално при failed save. Това заменя предишния НЕодобрен статус на `review/you-context-change-logic.md`. Lifecycle на вече изпратени заявки остава за requests договора. CURRENT NEXT: `open_to_strangers` transition → лично `Пътувам` → requests/Travel/recovery, с отделни решения по §124. Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
 
 ## 1. Защо съществува този файл
 
@@ -150,7 +150,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Minimum onboarding | Име/прякор → Откъде си? → Къде си сега? | ако Root/Current вече са въведени, те се потвърждават/редактират, не се искат от нулата |
 | Explain-while-asking | Всеки въпрос казва защо се задава, каква полза отключва и какво следва | human question, benefit hint, input, forward cue, конкретен CTA |
 | Root | User избира точно canonical населено място. То определя exact Root; municipality се извежда автоматично и определя community membership. **§116:** exact Root identity и Community identity се показват като отделни човешки нива; областта остава слаб резервен context | Master §§67, 70, 75, 115, 116; official locality→municipality mapping; Context Engine; privacy; Sofia special research gate |
-| Current Location | Отделен signal от Root | public preview, Context Engine, Travel, privacy |
+| Current Location | Отделен signal от Root; §130 user-confirmed редакция/потвърждение, без автоматична промяна на нужда/Travel/accepted връзки; 12-месечен expiry не се отменя от failed save | public preview, Context Engine, Travel, privacy |
 | Hybrid locality resolution | Fast local suggestions + explicit fallback + canonical locality identity | избрана държава, validation, cache, unresolved locality не дава exact-locality opportunity |
 | School signal | Допълнителен context signal, не задължителен minimum onboarding field | може да участва в matching, без автоматично да се показва на stranger |
 | Profession signal | Допълнителен capability/context signal, не автоматична оферта | progressive asking, visibility, hard separation from Services |
