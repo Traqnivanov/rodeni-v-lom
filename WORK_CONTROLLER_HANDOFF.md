@@ -7,6 +7,12 @@
 
 ---
 
+## CURRENT OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
+
+Owner одобри ограниченото допълнение към §§71/74/76: нула accepted → честно empty и действие към `За теб`; incoming pending стои в `Чака теб`; accept създава accepted ред и чат; confirmed remove/block ги прекратява, а error не се показва като успех. Master §129 е действащият договор; `review/people-empty-and-relationship-state.md` е анализът. `За теб` §127 и `Карта` §128 остават валидни. Няма одобрение на exact copy, visual, backend/RLS или production.
+
+**CURRENT PRODUCT NEXT:** по §124/§90 одитирай `Ти` спрямо вече одобрените §§71–78/81/88 и Dependency Map; предложи само действително незатворен преход за Owner решение. После requests/Travel/recovery по зависимости. Пълната логическа цялост предшества финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
+
 ## CURRENT OVERRIDE — 03.12.2026 — REGISTERED „КАРТА“ ОДОБРЕНА ЛОГИЧЕСКИ
 
 Owner одобри ограничената роля на registered `Карта`: избор на canonical място и най-много един релевантен threshold-passed community aggregate, без свободен каталог на хора или нови статистически филтри. Master §128 е действащият договор; `review/registered-map-logic.md` е анализът. Няма одобрение на точен copy, prototype, backend или production. Първият `За теб` остава одобрен по §127.
