@@ -7,6 +7,20 @@
 
 ---
 
+## CURRENT OVERRIDE — 03.12.2026 — ПРЕДАВАНЕ КЪМ НОВ WORK, БЕЗ РЕСТАРТ
+
+**Цел на Owner:** логически завърши целия community продукт по Master §124, после финален mobile/visual polish и end-to-end QA. Не цикли върху Screen 1, не приемай демо за реална V1 система и не започвай интеграция/production преди логическите договори и отделните gates. Критерии: конкретна човешка полза, „жив“ актуален контекст, естествена уникалност без декорация, яснота за 3 секунди на телефон, privacy/safety, лекота.
+
+**Read order за нов WORK:** `START_HERE.md` изцяло (вкл. §0), `PROJECT_STATE.md` §1B, `PRODUCT_FUNCTION_DEPENDENCY_MAP.md`, Master §§71–90 и §§115–129 (особено §§123–129), после този CURRENT OVERRIDE и четирите review анализа. Чети документите в `work/registered-onboarding-review`, защото новите Owner решения §§127–129 още не са promoted в `main`. `main` остава canonical production baseline и не се променя мълчаливо. При конфликт последното изрично Owner решение има предимство пред стар исторически NEXT.
+
+**Последни изрични Owner решения:** §123 minimum onboarding; §§125–126 двете V1 need пътеки и точният Guidance contract; §127 first-entry `За теб`; §128 registered `Карта`; §129 само empty/relationship прехода на `Хора` към вече одобрения §76. `review/for-you-first-entry-logic.md`, `review/registered-map-logic.md` и `review/people-empty-and-relationship-state.md` са анализите. След §127 са поправени две demo логически разминавания само в `prototype-for-you-need-review.html`: входяща заявка е видима без active need; изпратена изходяща заявка е статус, не `Чака теб`. JS syntax PASS, но няма mobile visual PASS и няма реални Auth/DB/RLS gates.
+
+**Текущо НЕодобрено предложение:** `review/you-context-change-logic.md` @ `31d2b5a6f2cda5c35a402688ad53fcdfe2c762ba` е WORK кандидат за промяна на exact Root или Current през `Ти`: canonical избор и изрично потвърждение, scoped лична преоценка, public snapshot по-късно, без автоматично пренаписване на Guidance място/Travel маршрут. Предишният WORK попита Owner дали го одобрява; последното „Ок“ е в контекст на **предаване към нов чат** и не се записва като изрично §130 решение. Нов WORK първо потвърждава с Owner този конкретен кандидат или приема ясна следваща инструкция. Не го имплементира/канонизира сам. След решение: permission `open_to_strangers`, личното `Пътувам`, requests/Travel/recovery по зависимости и отделни Owner решения, после общ logical-completeness audit.
+
+**Среда и gates:** само `work/registered-onboarding-review` за registered review/doc. Screen 1 `work/screen1-current` остава отделна отворена линия; не я започвай наново. `main`, production `index.html`, live и Supabase не се пипат без отделно Owner разрешение. Supabase restore и view hotfix от 16.11 са исторически одобрени действия, не разрешение за нови DB промени. Readiness audit остава `review/supabase-v1-readiness.md`; реален anon test, 18+ и contact gates, aggregate UI/API, migrations/security tests са OPEN. Новите §§127–129 са **логически** одобрения, не copy, visual, backend, WORK approval или Owner final launch approval. Финален 360/390/412 и end-to-end QA е задължителен преди promotion.
+
+**Точен NEXT при handoff:** представи на Owner ясния статус на `Ти` кандидата без да искаш повторно решение за §§127–129; след изрично решение продължи следващия незатворен логически преход. Не губи седмици в пренаписване на вече одобреното.
+
 ## CURRENT OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
 
 Owner одобри ограниченото допълнение към §§71/74/76: нула accepted → честно empty и действие към `За теб`; incoming pending стои в `Чака теб`; accept създава accepted ред и чат; confirmed remove/block ги прекратява, а error не се показва като успех. Master §129 е действащият договор; `review/people-empty-and-relationship-state.md` е анализът. `За теб` §127 и `Карта` §128 остават валидни. Няма одобрение на exact copy, visual, backend/RLS или production.
