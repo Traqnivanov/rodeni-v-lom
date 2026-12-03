@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 03.12.2026 (review branch):** §§127–129 са одобрени логически за `За теб`, registered `Карта` и `Хора` empty/relationship. §130 вече одобрява Root/Current редакция през `Ти`: canonical избор/потвърждение, scoped преоценка, public snapshot по-късно, Guidance/Travel параметрите и accepted връзките остават; старите предложения/неизпратени заявки се преоценяват; expired Current не става актуално при failed save. Това заменя предишния НЕодобрен статус на `review/you-context-change-logic.md`. Lifecycle на вече изпратени заявки остава за requests договора. CURRENT NEXT: `open_to_strangers` transition → лично `Пътувам` → requests/Travel/recovery, с отделни решения по §124. Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
+> **CURRENT SYNC 03.12.2026 (review branch):** §§127–130 са одобрени логически за `За теб`, registered `Карта`, `Хора` empty/relationship и Root/Current редакция през `Ти`. §131 затваря `open_to_strangers` transition: успешно OFF спира нов обикновен inbound; получените pending остават за изрично приемане/отказ през приложимите safety gates; accepted/outbound/aggregate правата остават; Travel-help permission е отделно и се обяснява при OFF; error/unknown write не е success. CURRENT NEXT: лично `Пътувам` → requests/Travel/recovery и общ completeness audit по §124. Lifecycle на изпратените requests и Travel edit/permission/expiry остават за отделните договори. Review-only; copy/visual/backend/production са отделни gates; не е promotion в main.
 
 ## 1. Защо съществува този файл
 
@@ -167,7 +167,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Visibility ниво 1 | Public user вижда карта и privacy-safe aggregates | без имена, снимки и индивидуални профили |
 | Visibility ниво 2 | Registered stranger вижда кратка contextual card само при силна причина | не пълен профил; минимални полета; permissions/safety |
 | Visibility ниво 3 | Accepted connection отключва комуникация | не отключва автоматично телефон, email, точен адрес или всички данни |
-| `open_to_strangers` | Default OFF; управлява нов inbound contact | OFF остава в aggregate; outbound е възможен; accepted връзките остават |
+| `open_to_strangers` | Default OFF; управлява нов обикновен inbound contact; §131 успешно OFF не отменя получени pending и accepted; Travel-help permission остава отделно; unknown write се сверява | OFF остава в aggregate; outbound е възможен; accepted връзките остават |
 | Connection pair | Максимум една active relationship за unordered pair A+B | atomic backend enforcement при implementation |
 | Decline | 90 дни pause за същата двойка | след това нова заявка само при нова реална причина |
 | Block | Отделен safety механизъм; прекъсва discovery/contact | не е „Премахни от моите хора“; само blocker може да unblock |
