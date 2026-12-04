@@ -1,6 +1,6 @@
 # WORK audit — logical completeness на community пътеката
 
-**Дата:** 03.12.2026  
+**Дата:** 03.12.2026; актуализирано 04.12.2026  
 **Среда:** `work/registered-onboarding-review`  
 **Worked / analysed by:** WORK CONTROLLER.  
 **Статус:** bounded документален dependency audit след Owner approval на §133; не е runtime тест, пълен продуктов PASS, нов Owner contract или разрешение за UI/backend/production.  
@@ -33,7 +33,7 @@ START_HERE, State §1B, Dependency Map, Master §§48, 51–57, 63, 68–90, 115
 
 ## Действителни оставащи продуктови въпроси
 
-1. **Travel date window — следващо конкретно решение.** §73 казва „около коя дата“, но не определя допустимо отклонение/явен интервал на търсещия. §§53/72/73 дават дата/период на пътуващия и исторически overlap, но от тях не следва универсално ±N дни за новата двустранна route нужда. Без уточнение няма еднозначно „подходяща дата“. Не се въвежда скрит tolerance или calendar engine по предположение.
+1. **Travel date window — ЗАТВОРЕНО от Owner на 04.12.2026, Master §134.** Точна дата или изричен период, matching при пресичане по правилната посока, без скрито ±N разширяване. Следващото описание пази основанието на одита: §73 казва „около коя дата“, но не определя допустимо отклонение/явен интервал на търсещия. §§53/72/73 дават дата/период на пътуващия и исторически overlap, но от тях не следва универсално ±N дни за новата двустранна route нужда. Без уточнение няма еднозначно „подходяща дата“. Не се въвежда скрит tolerance или calendar engine по предположение.
 2. **Login/session recovery.** Forgot password е одобрено, но подробният flow при изтекла сесия по време на edit/submit, връщане към действие и различен account има нужда от bounded contract review. Изискванията за private чернова и no duplicate са вече валидни, не се гласуват отначало. Session persistence/„Запомни ме“ не се избира от WORK.
 3. **Вече известни отделни gates:** exact ranking/cooldown и Next Best Question параметри, Travel safety за рискови предмети, Sofia naming research и §122 Screen 1 exact copy. Те не се попълват по предположение и не са новооткрити defects. Старият Lom-only/origin-snapshot §53 не отменя по-късните explicit От/До/national contracts; непроменените ограничения, например one upcoming/active plan, не се разширяват мълчаливо.
 
@@ -58,4 +58,4 @@ Services, service trust, нови notification triggers/push, public people dire
 
 ## NEXT
 
-WORK представя едно ограничено предложение за явната времева граница при `Търся човек, който пътува` — без автоматично ±N разширяване. След Owner решение: login/session recovery review и останалите действителни dependencies. Не се обявява цялата логика за финално завършена само защото §§127–133 са одобрени; няма безкрайно прегласуване на вече затворени transitions.
+§134 затваря Travel date-window gap. Следва bounded login/session recovery review: прекъснат edit/submit, неизвестен резултат, повторен вход/друг account и актуално състояние без duplicate действие. Session lifetime/„Запомни ме“ не са избрани. После останалите действителни dependencies, implementation и QA gates. Не се обявява цялата логика за финално завършена само защото §§127–134 са одобрени; няма безкрайно прегласуване на затворени transitions.
