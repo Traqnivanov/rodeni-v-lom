@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 03.12.2026 (review branch):** §§127–132 са логически одобрени за основните registered секции, Root/Current, permission и active Travel edit. §133 затваря pending request при отпаднало основание: преоценка преди accept, неактуалната приключва без пренасочване, не е decline и не създава сама 90 дни; стар отказ/block/outbound лимит остават; общо OFF само не отменя pending; concurrent/unknown резултат се сверява. Bounded audit: `review/community-logical-completeness-audit.md`. CURRENT NEXT: явен date window за Travel need („около коя дата“ §73), после login/session recovery review. Product gaps са отделни от implementation/visual/security QA gates. Review-only; не е promotion в main или backend/visual PASS.
+> **CURRENT SYNC 04.12.2026 (review branch):** §§127–133 са логически одобрени за основните registered секции, context/permission/Travel transitions и request при отпаднало основание. §134 затваря Travel date window: точна дата или явен период, пресичане с пътуването по правилната посока, без автоматично ±N разширяване. CURRENT NEXT: login/session recovery review (прекъснат edit/submit, unknown резултат, повторен вход/различен account, no duplicate). Session lifetime/„Запомни ме“ не са избрани. Audit: `review/community-logical-completeness-audit.md`. Product gaps и implementation/visual/security QA gates са отделни; review-only, без main promotion.
 
 ## 1. Защо съществува този файл
 
@@ -179,7 +179,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Messages indicator | В „Твоите хора“ може да има кратък индикатор за непрочетено | без preview feed на целия последен текст; privacy |
 | Report | Отделно действие при човек/връзка и вход към safety process | не е block; staff scope; audit; exceptional chat access само при case |
 | „Пътувам“ | Structured temporary context: От, До, дата/период, optional return и optional малка помощ; §132 edit потвърждава отново помощта, преоценява зависимите предложения/неприети заявки и затваря невалидните без пренасочване | автоматично изтичане; не е постоянен профилен факт; управлява се през „Ти“ |
-| „Търся човек, който пътува“ | Active need: От, До, около коя дата | не се пита публично какво точно трябва; стартира се през „За теб“ |
+| „Търся човек, който пътува“ | Active need: От, До, точна дата или явен период (§134); времево пресичане без скрито ±N разширяване | не се пита публично какво точно трябва; стартира се през „За теб“ |
 | Travel matching | Маршрут → дата → допълнителна помощ → community context при равни кандидати | отделно travel permission; без превоз на хора |
 | Community Guidance | Информация, съвет и насока | не е платена услуга и не влиза автоматично в Services |
 | Notifications | По-строги от in-product показването | отделно permission; не се обещава push без разрешение |
