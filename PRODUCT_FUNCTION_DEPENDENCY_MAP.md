@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 04.12.2026 (review branch):** §§127–133 са логически одобрени за основните registered секции, context/permission/Travel transitions и request при отпаднало основание. §134 затваря Travel date window: точна дата или явен период, пресичане с пътуването по правилната посока, без автоматично ±N разширяване. CURRENT NEXT: login/session recovery review (прекъснат edit/submit, unknown резултат, повторен вход/различен account, no duplicate). Session lifetime/„Запомни ме“ не са избрани. Audit: `review/community-logical-completeness-audit.md`. Product gaps и implementation/visual/security QA gates са отделни; review-only, без main promotion.
+> **CURRENT SYNC 04.12.2026 (review branch):** §§127–135 са логически одобрени; §135 затваря ordinary-user recovery след interruption/relogin без cross-account draft или auto replay, session lifetime/„Запомни ме“ остава нерешено. Одитът на посоката не отменя тези решения и не активира по-старите предложения. State §1B е единственият оперативен CURRENT NEXT: ограничен изпълнителски пакет за свързан community review flow; R.E./progressive context/Owner-safety остават в whole-project scope. Future notification/Services са отделни. Review-only; няма backend/visual PASS, main promotion или Supabase permission.
 
 ## 1. Защо съществува този файл
 
@@ -189,15 +189,15 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Moderator | По-ниска community/safety operational роля | няма role management, service/business, hard delete, infrastructure или general chat access |
 | Admin/Owner exceptional access | Само при конкретен report/dispute/safety/security/legal case | минимален, audit-ван достъп; Moderator няма общ достъп |
 
-## 4A. OWNER PROCESS CHECKPOINT — 21.10.2026
+## 4A. HISTORICAL OWNER PROCESS CHECKPOINT — 21.10.2026 (посоката §124 остава; NEXT е State §1B)
 
 Довършва се логическият договор за целия основен път, преди финалното визуално шлайфане. Одобреният §123 onboarding води към първия реален `За теб` резултат; публичният диапазон не дава разрешение за показване на човек. Активният NEXT е §90 анализ на `За теб` по одобрения §75 приоритет и §87 no-result resolver, включително всички редове от decision matrix по-долу. После се затварят зависимите `Карта`, `Хора`, `Ти`, requests/Travel/recovery пътеки с отделни Owner решения. Няма автоматично разрешение за implementation, services или notifications.
 
 QA дълг преди promotion: Screen 1 exact/broader/suppressed/unverified и registration; onboarding pending/missing/unverified/error/retry/blocked; 360/390/412 px, първи viewport и CTA, focus/touch/contrast, privacy и човешка полезна уникалност. Syntax/data ≠ visual PASS ≠ WORK approval ≠ Owner final approval. Виж Master §124 и State §1B.
 
-## 4B. OWNER APPROVAL — 16.11.2026, Master §§125–126
+## 4B. HISTORICAL APPROVAL SNAPSHOT — 16.11.2026, Master §§125–126 (текущият contract остава)
 
-Зад `Посочи нужда` V1 има structured Travel (§73) и частна Guidance нужда (§§69/71): едно canonical място и тема, до една активна нужда, 30 дни след изрично потвърждение, редакция/приключване, честен no-match/status. R.E. преглежда първо релевантен accepted човек, после допустим непознат с доброволен Guidance signal и inbound ON. Единствено изричното действие изпраща нормална единична connection request; няма директен чат преди accept, автоматичен routing, публичен въпрос, broadcast, push или Services. Re-evaluation е само scoped и in-product; expiry/recovery и всички account/18+/block/decline/limit/permission gates са задължителни. Ако reliability липсва, по-лек вариант се връща за Owner решение, а 30-дневният flow не се пуска частично. Копие, visual, schema/RLS и production са отделни gates. Supabase `mqilvavuzbsscsfhtuub` е `INACTIVE` към read-only проверката на 16.11; статичен review prototype е възможен, real Auth/DB/RLS проверка — не. NEXT: first-entry `За теб` contract → ограничен demo review flow → WORK audit → Owner review.
+Зад `Посочи нужда` V1 има structured Travel (§73) и частна Guidance нужда (§§69/71): едно canonical място и тема, до една активна нужда, 30 дни след изрично потвърждение, редакция/приключване, честен no-match/status. R.E. преглежда първо релевантен accepted човек, после допустим непознат с доброволен Guidance signal и inbound ON. Единствено изричното действие изпраща нормална единична connection request; няма директен чат преди accept, автоматичен routing, публичен въпрос, broadcast, push или Services. Re-evaluation е само scoped и in-product; expiry/recovery и всички account/18+/block/decline/limit/permission gates са задължителни. Ако reliability липсва, по-лек вариант се връща за Owner решение, а 30-дневният flow не се пуска частично. Копие, visual, schema/RLS и production са отделни gates. Първоначалната проверка на 16.11 е видяла INACTIVE, но по-късно Owner е разрешил restore до ACTIVE_HEALTHY и view hotfix; това не е нов runtime статус. Актуалният исторически provenance и оставащите gates са State §1B/readiness audit. NEXT: first-entry `За теб` contract → ограничен demo review flow → WORK audit → Owner review.
 
 ## 5. Задължителен ред преди резултат или empty state в „За теб“
 

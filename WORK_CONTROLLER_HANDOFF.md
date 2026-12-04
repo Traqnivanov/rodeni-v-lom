@@ -1,46 +1,44 @@
 # WORK CONTROLLER HANDOFF — „Родени в Лом“
 
-**Дата:** 20.09.2026  
+**Актуален override:** 04.12.2026; основният исторически handoff е от 20.09.2026.
 **Проект:** `Traqnivanov/rodeni-v-lom`  
-**Branch:** `main`  
+**Работна линия:** `work/registered-onboarding-review`; `main` не е цел за промени.
 **Base checkpoint преди този handoff:** `4a833183a12ea0e06e0178bea46a41a22722470c`
 
 ---
 
-## CURRENT OVERRIDE — 04.12.2026 — §134 ОДОБРЕН, NEXT LOGIN/SESSION RECOVERY
+## CURRENT OVERRIDE — 04.12.2026 — §135 ОДОБРЕН, ПРОВЕРКА НА ПОСОКАТА
 
-Owner одобри с „Да“ Travel date-window предложението; Master §134 е договорът: търсещият избира точна дата или явен период, matching изисква пресичане с датата/периода на пътуващия по правилната посока. Без автоматично ±N разширяване; при no-result човек сам променя периода. Permission/safety/relationship gates остават. Не е UI/backend/production approval.
+Owner прие recovery договора и изрично поиска цялостна документационна проверка за отклонение. Master §135 пази точното одобрение. State §1B е консолидиран: следвай него, не старите CURRENT/NEXT по-долу. Историческите одобрения остават валидни в своя обхват, но старият им NEXT не е текущ.
 
-§§130–133 остават валидни: контекстовите промени не пренаписват независими намерения и accepted отношения; общо OFF само не отменя pending; Travel-help е отделно и при edit на маршрут/дата се потвърждава отново; отпаднала request причина → неактуална без пренасочване, не decline, без нулиране на pause/block/rate; unknown/concurrent резултат се сверява.
+**Извод на WORK, не нов Owner contract:** North Star, единният R.E., национален Root/Лом pilot, privacy и trust-first бъдещите Services са запазени. Реален процесен drift: много микроодобрения и дублирани статуси без нова implementation; bounded consumer audit не е whole-project completion. Progressive school/profession/photo/Guidance и Owner/community-safety operations по §§43/48/54–55/69 не отпадат. Не превръщай предложенията §§40–42/58–59 в нови задължителни механизми.
 
-**CURRENT NEXT:** bounded login/session recovery review по §§56–57/85/123/126–134 и Dependency Map: прекъснат edit/submit, unknown резултат, повторен вход, различен account, връщане към актуалното състояние без duplicate действие. Session lifetime/„Запомни ме“ са отделно нерешени, не се избират от WORK. Едно предложение само за действителния gap; не прегласувай валидните private draft/no duplicate/gates invariants.
+**CURRENT NEXT:** подготви един ограничен изпълнителски пакет за свързания community review flow върху наличното: exact approved scope/files, state/acceptance matrix, реални unresolved product choices отделно от technical choices/QA. Представи го на Owner преди нов prototype/backend scope; не произвеждай следващи микроодобрения за вече решени правила. Whole-project scope/deferred gates са в `review/community-logical-completeness-audit.md`.
 
-**Audit evidence:** `review/community-logical-completeness-audit.md`. §134 затваря Travel date-window gap от този audit. Ranking/NBQ, Travel safety, Sofia/§122 copy и implementation/visual/security дългът остават отделни gates. Не обявявай whole-product PASS и не започвай Screen 1 отначало.
+**Read order:** START_HERE → State §1B → Dependency Map → релевантните Master §§71–90/115–135 и §§43/48/51–57/63/69 → този override/audit. Критерии: конкретна полза, актуален контекст, реално различим свързан механизъм, яснота за 3 секунди на телефон, privacy/safety, лекота.
 
-**Read order:** START_HERE изцяло → State §1B → Dependency Map → Master §§71–90/115–134 и релевантните §§51–57/63/69 → този override и релевантните review анализи. Community полезност и доверие, логическа цялост преди visual polish (§124). Критерии: конкретна полза, актуален контекст, естествена уникалност без декорация, 3-second mobile clarity, privacy/safety/legal, лекота.
-
-**Граници:** само `work/registered-onboarding-review`; §§127–134 още не са promoted в main. Exact copy, prototype, backend/schema/RLS и production не са разрешени с логическото решение. Демо ≠ реални Auth/DB/RLS gates ≠ visual PASS. 360/390/412 и end-to-end QA остават задължителни преди promotion. Screen 1 `work/screen1-current` и frozen reference остават отделни. Без main/live/Supabase промени; историческият restore/view hotfix не е ново разрешение. Readiness/security/aggregate API/anon test остават OPEN.
+**Граници:** само `work/registered-onboarding-review`; main/live/Supabase/frozen и Screen 1 working lane не се променят. §§127–135 са логически договори, не working backend/visual PASS или Owner launch approval. 360/390/412 и end-to-end QA остават. Историческият restore/hotfix не е ново DB разрешение. Не започвай Screen 1 отначало.
 
 
-## CURRENT OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
+## HISTORICAL OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
 
 Owner одобри ограниченото допълнение към §§71/74/76: нула accepted → честно empty и действие към `За теб`; incoming pending стои в `Чака теб`; accept създава accepted ред и чат; confirmed remove/block ги прекратява, а error не се показва като успех. Master §129 е действащият договор; `review/people-empty-and-relationship-state.md` е анализът. `За теб` §127 и `Карта` §128 остават валидни. Няма одобрение на exact copy, visual, backend/RLS или production.
 
-**CURRENT PRODUCT NEXT:** по §124/§90 одитирай `Ти` спрямо вече одобрените §§71–78/81/88 и Dependency Map; предложи само действително незатворен преход за Owner решение. После requests/Travel/recovery по зависимости. Пълната логическа цялост предшества финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
+**HISTORICAL NEXT (superseded by State §1B):** по §124/§90 одитирай `Ти` спрямо вече одобрените §§71–78/81/88 и Dependency Map; предложи само действително незатворен преход за Owner решение. После requests/Travel/recovery по зависимости. Пълната логическа цялост предшества финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
 
-## CURRENT OVERRIDE — 03.12.2026 — REGISTERED „КАРТА“ ОДОБРЕНА ЛОГИЧЕСКИ
+## HISTORICAL OVERRIDE — 03.12.2026 — REGISTERED „КАРТА“ ОДОБРЕНА ЛОГИЧЕСКИ
 
 Owner одобри ограничената роля на registered `Карта`: избор на canonical място и най-много един релевантен threshold-passed community aggregate, без свободен каталог на хора или нови статистически филтри. Master §128 е действащият договор; `review/registered-map-logic.md` е анализът. Няма одобрение на точен copy, prototype, backend или production. Първият `За теб` остава одобрен по §127.
 
-**CURRENT PRODUCT NEXT:** одитирай `Хора` по вече одобрените §§71, 74, 76, 80–81, без да искаш повторно решение за accepted-only и основната структура. Изведи само действително незатворения user flow/state за едно Owner решение, после `Ти` и requests/Travel/recovery по §124. Логическата цялост е преди финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
+**HISTORICAL NEXT (superseded by State §1B):** одитирай `Хора` по вече одобрените §§71, 74, 76, 80–81, без да искаш повторно решение за accepted-only и основната структура. Изведи само действително незатворения user flow/state за едно Owner решение, после `Ти` и requests/Travel/recovery по §124. Логическата цялост е преди финалното визуално шлайфане. QA/security/DB gates остават преди promotion. Няма main/live/Supabase промени.
 
-## CURRENT OVERRIDE — 03.12.2026 — ПЪРВИ „ЗА ТЕБ“ ОДОБРЕН ЛОГИЧЕСКИ
+## HISTORICAL OVERRIDE — 03.12.2026 — ПЪРВИ „ЗА ТЕБ“ ОДОБРЕН ЛОГИЧЕСКИ
 
 Owner одобри first-entry `За теб` по Master §127 след WORK одит на `review/for-you-first-entry-logic.md`. Ред: `Чака теб` за входящо действие → активна нужда/Travel и конкретна възможност → допустим човек → честен no-result и `Посочи нужда` (§§87, 125–126). Публичният диапазон не обещава contactable човек. Изходяща изпратена заявка е статус, не `Чака теб`. Двете открити demo разминавания са поправени в `prototype-for-you-need-review.html` само в `work/registered-onboarding-review`; demo не доказва backend gates или mobile visual PASS.
 
-**CURRENT PRODUCT NEXT:** по Master §124 и §90 анализирай registered `Карта` с цел, 3-секундно разбиране, човешка полза, вход/изход, всички states и privacy; представи едно предложение за Owner решение преди нов contract/prototype. После `Хора`, `Ти` и requests/Travel/recovery по зависимости. Пълната логическа цялост предшества финалното визуално шлайфане. 360/390/412 QA дългът и security/DB gates остават преди promotion. Няма main/live/Supabase промени от това решение. По-старият 16.11 NEXT за visual audit е QA задача, не основният продуктов NEXT.
+**HISTORICAL NEXT (superseded by State §1B):** по Master §124 и §90 анализирай registered `Карта` с цел, 3-секундно разбиране, човешка полза, вход/изход, всички states и privacy; представи едно предложение за Owner решение преди нов contract/prototype. После `Хора`, `Ти` и requests/Travel/recovery по зависимости. Пълната логическа цялост предшества финалното визуално шлайфане. 360/390/412 QA дългът и security/DB gates остават преди promotion. Няма main/live/Supabase промени от това решение. По-старият 16.11 NEXT за visual audit е QA задача, не основният продуктов NEXT.
 
-## CURRENT OVERRIDE — 16.11.2026 — GUIDANCE CONTRACT APPROVED
+## HISTORICAL OVERRIDE — 16.11.2026 — GUIDANCE CONTRACT APPROVED
 
 Owner одобри двата V1 вида зад `Посочи нужда` (Master §§125–126): structured Travel (§73) и частна Guidance нужда (§§69/71) с едно canonical място + тема, най-много една активна нужда, 30 дни от изрично потвърждение, управление и изрична единична заявка към допустим човек. Само in-product scoped преоценка; всички permission/privacy/safety gates се проверяват при показване и действие. При ненадежден expiry/recovery WORK връща по-лек вариант за Owner решение. `review/guidance-need-contract-proposal.md` е основанието; Master §126 е одобреният contract. Клиентски copy, visual, backend/schema/RLS и production не са одобрени. По изрична Owner инструкция Supabase `mqilvavuzbsscsfhtuub` е възстановен и `ACTIVE_HEALTHY`. Read-only одит: 3 public таблици с RLS; точен count: 2 registrations, 1 connection, 0 messages, 3 Auth users, 0 Storage objects (compact 0-row estimates бяха неверни). Legacy `age >= 14`, преди hotfix public `public_registrations` беше security-definer view с anon SELECT и advisor ERROR (поправено с миграция `20261116190151`); `connections` INSERT policy не налага всички V1 inbound/18+/decline/rate gates. Преди hotfix public view имаше 2 реда и anon SELECT grant. Owner даде изрично „Да“ за ограничената защитна промяна; Supabase migration `20261116190151` зададе `security_invoker=true`, advisor view ERROR изчезна. Anon grant остава, но няма anon SELECT RLS policy на registrations; реален anon client test е OPEN. Старият public списък/тикер вече ще е празен; нужна е координирана privacy-safe UI/API замяна. Няма други DB/data/main промени; V1 remediation/tests и promotion остават отделни gates. Demo flow `prototype-for-you-need-review.html` @ `5dc99b9b5733c9aa915a4cb384fa13723dadfe6c` вече покрива Travel/Guidance/result/no-result/manage и request preview; JS syntax PASS, flow priority поправен. `review/supabase-v1-readiness.md` @ `3452c2655ac85ab4913f3402440c6c19718bd9a9` пази remediation sequence. Visual PASS липсва: локалният браузър отказа file URL. NEXT: разрешен 360/390/412 visual/interaction audit → WORK assessment → Owner review; backend migration/tests се подготвят отделно преди production gate. Screen 1/onboarding 360/390/412 QA дългът остава. Само `work/registered-onboarding-review` за UI/doc работа; Supabase restore и изрично одобреният view hotfix са единствените инфраструктурни действия. Данни и `main` не са променяни.
 
@@ -736,7 +734,7 @@ Supabase „Попитай.Лом“:
 - `apply_migration`.
 
 Известни security точки:
-- `public_registrations` SECURITY DEFINER view;
+- historical `public_registrations` view ERROR: fixed by Owner-approved `20261116190151`; residual anon/API test is OPEN;
 - SECURITY DEFINER helper executable scope;
 - leaked password protection disabled.
 

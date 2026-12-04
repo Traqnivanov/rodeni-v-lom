@@ -1,5 +1,7 @@
 # ENTRY POINT
 
+**PRECEDENCE / 04.12.2026:** актуалните Owner решения, START_HERE и State §1B имат предимство пред историческите UI/DB/deploy описания по-долу. Текущата authorized registered review/doc линия е `work/registered-onboarding-review`; Screen 1 е отделна. Старото „push направо на main“ не е текущо разрешение. Main/live/Supabase не се променят без отделно Owner решение. Не се възстановяват magic-link/14+/public-people/tab поведения от legacy описанието.
+
 **Преди този файл прочети `START_HERE.md`. Той е единственият задължителен първи файл и определя кои части от този документ са нужни за конкретната задача. Не чети целия `PRODUCT_MASTER_VISION_AUDIT.md` по подразбиране.**
 
 # Задължителен продуктов Master — прочети преди продуктова работа
@@ -17,8 +19,8 @@
 ## Старт на нов чат
 
 Преди реална работа:
-1. прочети `CLAUDE.md`;
-2. прочети `PROJECT_STATE.md` — това е краткият текущ handoff;
+1. прочети `START_HERE.md` изцяло;
+2. прочети `PROJECT_STATE.md` §1B, после Dependency Map и релевантните части на този файл;
 3. при продуктова/UX/security/roles/database задача прочети релевантната канонична част от `PRODUCT_MASTER_VISION_AUDIT.md`;
 4. провери текущия `main` и реалното състояние на Supabase, когато задачата зависи от тях.
 
@@ -219,4 +221,4 @@
 - **Технически таван:** чист HTML/CSS/JS + Supabase, никакви framework-и, без нови зависимости без изрично одобрение (Правило 3).
 
 ## Git/deploy
-Работи се директно в `/home/user/rodeni-v-lom`, push направо на `main` (не feature branch — установен модел за този конкретен проект). GitHub Pages сервира от `main`. Винаги се тества локално (`python3 -m http.server` + Playwright с `--ignore-certificate-errors` заради sandbox сертификата) преди push. Промени в потребителския интерфейс/поведение никога не се пускат без изрично предварително потвърждение от потребителя.
+Историческият production модел е бил push към main/GitHub Pages. **SUPERSEDED като разрешение за текущата работа:** използвай активната линия от State §1B; main/live promotion изисква отделно Owner разрешение. Не използвай историческия локален път като задължителен cwd. Винаги се тества локално (`python3 -m http.server` + Playwright с `--ignore-certificate-errors` заради sandbox сертификата) преди push. Промени в потребителския интерфейс/поведение никога не се пускат без изрично предварително потвърждение от потребителя.
