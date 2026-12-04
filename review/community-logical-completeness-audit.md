@@ -101,4 +101,4 @@ Owner прие recovery договора (§135) и поиска преглед 
 
 ## NEXT
 
-Един ограничен изпълнителски пакет за свързан community review flow: reusable baseline → точни файлове/approved behavior → state/acceptance matrix → реални unresolved decisions и зависимости → review verification. Представя се на Owner преди нов prototype/backend scope; не е необходимо повторно одобрение на §§123/125–135. Общият inventory по-горе пази целия проект, но не разрешава автоматично implementation на исторически предложения. Owner следва да одобрява конкретния резултат/нова съществена логика, а не поредица от вече одобрени инварианти.
+Изпълнителският пакет вече е подготвен в `review/community-implementation-plan.md`: A — свързан registered review flow; B — R.E./progressive/safety/Owner completeness; C — реална система в отделно разрешена тестова среда; D — общ end-to-end/mobile/polish; E — отделно Owner release решение. Това е WORK предложение за scope и изпълнение, не нов Owner-approved продуктов договор. Първо се представя пакет A с точни файлове и scenario matrix; вече одобрените §§123/125–135 не се гласуват отначало. Няма main/live/Supabase permission само от плана.
