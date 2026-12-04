@@ -7,17 +7,19 @@
 
 ---
 
-## CURRENT OVERRIDE — 03.12.2026 — §133 ОДОБРЕН, NEXT COMPLETENESS AUDIT
+## CURRENT OVERRIDE — 04.12.2026 — §134 ОДОБРЕН, NEXT LOGIN/SESSION RECOVERY
 
-Owner одобри с „Да“ ограниченото предложение за pending заявка при отпаднало основание; Master §133 е договорът. Преди accept се проверяват актуална причина, account/18+, block и реално relationship състояние. Отпадналата причина приключва заявката като неактуална без пренасочване. Това не е decline и не създава само по себе си 90 дни; стар отказ/block/използван лимит остават. Нова заявка е ново изрично действие през gates. Unknown/concurrent резултат се сверява без double accept/stale chat; чужди настройки и safety причини не се разкриват.
+Owner одобри с „Да“ Travel date-window предложението; Master §134 е договорът: търсещият избира точна дата или явен период, matching изисква пресичане с датата/периода на пътуващия по правилната посока. Без автоматично ±N разширяване; при no-result човек сам променя периода. Permission/safety/relationship gates остават. Не е UI/backend/production approval.
 
-§§130–132 остават валидни: промяна на Root/Current не пренаписва need/Travel/accepted; общо OFF само не отменя получени pending; Travel-help permission е отделно; edit на маршрут/дата изисква повторно потвърждение на помощта и преоценява зависимите предложения/неприети заявки без пренасочване; expired контекст не се възкресява при failed save.
+§§130–133 остават валидни: контекстовите промени не пренаписват независими намерения и accepted отношения; общо OFF само не отменя pending; Travel-help е отделно и при edit на маршрут/дата се потвърждава отново; отпаднала request причина → неактуална без пренасочване, не decline, без нулиране на pause/block/rate; unknown/concurrent резултат се сверява.
 
-**CURRENT NEXT:** bounded audit е в `review/community-logical-completeness-audit.md`. Основните transitions са договорени; остава §73 „около коя дата“ без определена matching граница. Представи едно ограничено предложение за явен Travel date window, без скрито ±N разширяване; после login/session recovery review (§57 оставя session UX отворен). Ranking/NBQ, Travel safety, Sofia/§122 copy и implementation/visual/security дългът остават отделни gates. Не обявявай whole-product PASS и не прегласувай затворените §§51–52/71–90/123–133. Не започвай Screen 1 отначало.
+**CURRENT NEXT:** bounded login/session recovery review по §§56–57/85/123/126–134 и Dependency Map: прекъснат edit/submit, unknown резултат, повторен вход, различен account, връщане към актуалното състояние без duplicate действие. Session lifetime/„Запомни ме“ са отделно нерешени, не се избират от WORK. Едно предложение само за действителния gap; не прегласувай валидните private draft/no duplicate/gates invariants.
 
-**Read order:** START_HERE изцяло → State §1B → Dependency Map → Master §§71–90/115–133 и релевантните §§51–57/63/69 → този override и релевантните review анализи. Community полезност и доверие, логическа цялост преди visual polish (§124). Критерии: конкретна полза, актуален контекст, естествена уникалност без декорация, 3-second mobile clarity, privacy/safety/legal, лекота.
+**Audit evidence:** `review/community-logical-completeness-audit.md`. §134 затваря Travel date-window gap от този audit. Ranking/NBQ, Travel safety, Sofia/§122 copy и implementation/visual/security дългът остават отделни gates. Не обявявай whole-product PASS и не започвай Screen 1 отначало.
 
-**Граници:** само `work/registered-onboarding-review`; §§127–133 още не са promoted в main. Exact copy, prototype, backend/schema/RLS и production не са разрешени с логическото решение. Демо ≠ реални Auth/DB/RLS gates ≠ visual PASS. 360/390/412 и end-to-end QA остават задължителни преди promotion. Screen 1 `work/screen1-current` и frozen reference остават отделни. Без main/live/Supabase промени; историческият restore/view hotfix не е ново разрешение. Readiness/security/aggregate API/anon test остават OPEN.
+**Read order:** START_HERE изцяло → State §1B → Dependency Map → Master §§71–90/115–134 и релевантните §§51–57/63/69 → този override и релевантните review анализи. Community полезност и доверие, логическа цялост преди visual polish (§124). Критерии: конкретна полза, актуален контекст, естествена уникалност без декорация, 3-second mobile clarity, privacy/safety/legal, лекота.
+
+**Граници:** само `work/registered-onboarding-review`; §§127–134 още не са promoted в main. Exact copy, prototype, backend/schema/RLS и production не са разрешени с логическото решение. Демо ≠ реални Auth/DB/RLS gates ≠ visual PASS. 360/390/412 и end-to-end QA остават задължителни преди promotion. Screen 1 `work/screen1-current` и frozen reference остават отделни. Без main/live/Supabase промени; историческият restore/view hotfix не е ново разрешение. Readiness/security/aggregate API/anon test остават OPEN.
 
 
 ## CURRENT OVERRIDE — 03.12.2026 — „ХОРА“ EMPTY/RELATIONSHIP ОДОБРЕН
