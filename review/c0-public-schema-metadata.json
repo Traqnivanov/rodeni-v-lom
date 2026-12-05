@@ -1,0 +1,1198 @@
+{
+  "observed_date": "2026-12-05",
+  "project_ref": "mqilvavuzbsscsfhtuub",
+  "scope": "catalog-only; no user records, credential values or object paths",
+  "postgres_version": "17.11",
+  "control_reported_version": "17.11.0.003",
+  "tables": [
+    {
+      "name": "public.registrations",
+      "rls_enabled": true,
+      "comment": "Родени в Лом - регистър, отделен проект от истинския Попитай.Лом",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "country_code",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "char_length(country_code) = 2"
+        },
+        {
+          "name": "settlement",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "settlement IS NULL OR (settlement = ANY (ARRAY['Лом'::text, 'Трайково'::text, 'Ковачица'::text, 'Сталийска махала'::text, 'Замфир'::text, 'Долно Линево'::text, 'Сливата'::text, 'Добридол'::text, 'Станево'::text, 'Орсоя'::text, 'Друго'::text]))"
+        },
+        {
+          "name": "settlement_other",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "settlement_other IS NULL OR char_length(settlement_other) <= 60"
+        },
+        {
+          "name": "city_abroad",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "city_abroad IS NULL OR char_length(city_abroad) <= 60"
+        },
+        {
+          "name": "school",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "school IS NULL OR char_length(school) <= 120"
+        },
+        {
+          "name": "age",
+          "data_type": "smallint",
+          "format": "int2",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "age IS NULL OR age >= 14 AND age <= 120"
+        },
+        {
+          "name": "profession",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "profession IS NULL OR char_length(profession) <= 60"
+        },
+        {
+          "name": "contact_method",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "contact_method IS NULL OR char_length(contact_method) <= 200"
+        },
+        {
+          "name": "travel_status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "travel_status IS NULL OR char_length(travel_status) <= 40"
+        },
+        {
+          "name": "open_to_strangers",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        },
+        {
+          "name": "age_consent",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "check": "age_consent = true"
+        },
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "photo_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "photo_url IS NULL OR char_length(photo_url) <= 500"
+        },
+        {
+          "name": "school_other",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "school_other IS NULL OR char_length(school_other) <= 120"
+        },
+        {
+          "name": "profession_category",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "profession_category IS NULL OR (profession_category = ANY (ARRAY['Гледане на възрастни/болни хора'::text, 'Домакинска помощ/почистване'::text, 'Строителство'::text, 'Промишленост/производство'::text, 'Земеделие'::text, 'Транспорт/шофьори'::text, 'Хотелиерство/ресторантьорство'::text, 'Здравеопазване'::text, 'IT/технологии'::text, 'Търговия/услуги'::text, 'Друго'::text]))"
+        },
+        {
+          "name": "willing_to_help",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        },
+        {
+          "name": "display_name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "display_name IS NULL OR char_length(display_name) <= 60"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "messages_sender_registration_id_fkey",
+          "source_table": "public.messages",
+          "source_columns": [
+            "sender_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "registrations_user_id_fkey",
+          "source_table": "public.registrations",
+          "source_columns": [
+            "user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "connections_from_registration_id_fkey",
+          "source_table": "public.connections",
+          "source_columns": [
+            "from_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "connections_to_registration_id_fkey",
+          "source_table": "public.connections",
+          "source_columns": [
+            "to_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.connections",
+      "rls_enabled": true,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "from_registration_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "to_registration_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'pending'::text",
+          "check": "status = ANY (ARRAY['pending'::text, 'accepted'::text, 'declined'::text, 'blocked'::text])"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "responded_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "connections_to_registration_id_fkey",
+          "source_table": "public.connections",
+          "source_columns": [
+            "to_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "messages_connection_id_fkey",
+          "source_table": "public.messages",
+          "source_columns": [
+            "connection_id"
+          ],
+          "target_table": "public.connections",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "connections_from_registration_id_fkey",
+          "source_table": "public.connections",
+          "source_columns": [
+            "from_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.messages",
+      "rls_enabled": true,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "connection_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "sender_registration_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "body",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "char_length(body) >= 1 AND char_length(body) <= 1000"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "messages_connection_id_fkey",
+          "source_table": "public.messages",
+          "source_columns": [
+            "connection_id"
+          ],
+          "target_table": "public.connections",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "messages_sender_registration_id_fkey",
+          "source_table": "public.messages",
+          "source_columns": [
+            "sender_registration_id"
+          ],
+          "target_table": "public.registrations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "views": [
+      {
+        "name": "public_registrations",
+        "options": [
+          "security_invoker=true"
+        ],
+        "definition": " SELECT id,\n    country_code,\n    settlement,\n    settlement_other,\n    city_abroad,\n    school,\n    age,\n    profession,\n    open_to_strangers,\n    travel_status,\n    created_at,\n    photo_url,\n    school_other,\n    profession_category,\n    willing_to_help,\n    display_name\n   FROM registrations;"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "photos",
+        "public": true,
+        "file_size_limit": 8388608,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "(bucket_id = 'photos'::text)",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "objects",
+        "permissive": "PERMISSIVE",
+        "policyname": "anyone can view photos",
+        "schemaname": "storage",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "objects",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can upload own photos",
+        "schemaname": "storage",
+        "with_check": "((bucket_id = 'photos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "((bucket_id = 'photos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "objects",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can update own photos",
+        "schemaname": "storage",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "registrations",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can delete own registration",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "((bucket_id = 'photos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "objects",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can delete own photos",
+        "schemaname": "storage",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "connections",
+        "permissive": "PERMISSIVE",
+        "policyname": "select own connections",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "messages",
+        "permissive": "PERMISSIVE",
+        "policyname": "send messages in my accepted connections",
+        "schemaname": "public",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = messages.sender_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) AND (EXISTS ( SELECT 1\n   FROM connections c\n  WHERE ((c.id = messages.connection_id) AND (c.status = 'accepted'::text) AND ((EXISTS ( SELECT 1\n           FROM registrations r2\n          WHERE ((r2.id = c.from_registration_id) AND (r2.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n           FROM registrations r2\n          WHERE ((r2.id = c.to_registration_id) AND (r2.user_id = ( SELECT auth.uid() AS uid))))))))))"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR has_accepted_connection_with(id))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "registrations",
+        "permissive": "PERMISSIVE",
+        "policyname": "can view matched contact",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "registrations",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can insert own registration",
+        "schemaname": "public",
+        "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "registrations",
+        "permissive": "PERMISSIVE",
+        "policyname": "user can update own registration",
+        "schemaname": "public",
+        "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR ((status = 'accepted'::text) AND ((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "connections",
+        "permissive": "PERMISSIVE",
+        "policyname": "recipient responds or party blocks accepted",
+        "schemaname": "public",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR ((status = 'blocked'::text) AND ((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))))))"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM connections c\n  WHERE ((c.id = messages.connection_id) AND (c.status = 'accepted'::text) AND ((EXISTS ( SELECT 1\n           FROM registrations r\n          WHERE ((r.id = c.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n           FROM registrations r\n          WHERE ((r.id = c.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid)))))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "messages",
+        "permissive": "PERMISSIVE",
+        "policyname": "select messages of my accepted connections",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "connections",
+        "permissive": "PERMISSIVE",
+        "policyname": "insert own connection request",
+        "schemaname": "public",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) AND (NOT has_blocked_connection_between(from_registration_id, to_registration_id)))"
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "((status = ANY (ARRAY['pending'::text, 'blocked'::text])) AND ((EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.to_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1\n   FROM registrations r\n  WHERE ((r.id = connections.from_registration_id) AND (r.user_id = ( SELECT auth.uid() AS uid)))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "connections",
+        "permissive": "PERMISSIVE",
+        "policyname": "pending or blocked party can delete",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "realtime": [
+      {
+        "table": "messages",
+        "schema": "public",
+        "publication": "supabase_realtime"
+      }
+    ],
+    "functions": [
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "name": "my_registration_id",
+        "config": [
+          "search_path=public"
+        ],
+        "body_md5": "131e972da0636d52bcb408ad186f9f51",
+        "arguments": "",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "has_blocked_connection_between",
+        "config": [
+          "search_path=public"
+        ],
+        "body_md5": "06694f91351513c81fa3a9c59f730ae9",
+        "arguments": "a uuid, b uuid",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "name": "has_accepted_connection_with",
+        "config": [
+          "search_path=public"
+        ],
+        "body_md5": "b03bfcb08f4e4b8b96d26b499e9fd9c4",
+        "arguments": "target_id uuid",
+        "security_definer": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "registrations_country_code_check",
+        "table": "registrations",
+        "definition": "CHECK ((char_length(country_code) = 2))"
+      },
+      {
+        "name": "registrations_settlement_check",
+        "table": "registrations",
+        "definition": "CHECK (((settlement IS NULL) OR (settlement = ANY (ARRAY['Лом'::text, 'Трайково'::text, 'Ковачица'::text, 'Сталийска махала'::text, 'Замфир'::text, 'Долно Линево'::text, 'Сливата'::text, 'Добридол'::text, 'Станево'::text, 'Орсоя'::text, 'Друго'::text]))))"
+      },
+      {
+        "name": "registrations_settlement_other_check",
+        "table": "registrations",
+        "definition": "CHECK (((settlement_other IS NULL) OR (char_length(settlement_other) <= 60)))"
+      },
+      {
+        "name": "registrations_city_abroad_check",
+        "table": "registrations",
+        "definition": "CHECK (((city_abroad IS NULL) OR (char_length(city_abroad) <= 60)))"
+      },
+      {
+        "name": "registrations_school_check",
+        "table": "registrations",
+        "definition": "CHECK (((school IS NULL) OR (char_length(school) <= 120)))"
+      },
+      {
+        "name": "registrations_age_check",
+        "table": "registrations",
+        "definition": "CHECK (((age IS NULL) OR ((age >= 14) AND (age <= 120))))"
+      },
+      {
+        "name": "registrations_profession_check",
+        "table": "registrations",
+        "definition": "CHECK (((profession IS NULL) OR (char_length(profession) <= 60)))"
+      },
+      {
+        "name": "registrations_contact_method_check",
+        "table": "registrations",
+        "definition": "CHECK (((contact_method IS NULL) OR (char_length(contact_method) <= 200)))"
+      },
+      {
+        "name": "registrations_travel_status_check",
+        "table": "registrations",
+        "definition": "CHECK (((travel_status IS NULL) OR (char_length(travel_status) <= 40)))"
+      },
+      {
+        "name": "age_consent_must_be_true",
+        "table": "registrations",
+        "definition": "CHECK ((age_consent = true))"
+      },
+      {
+        "name": "registrations_pkey",
+        "table": "registrations",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "registrations_user_id_fkey",
+        "table": "registrations",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "registrations_photo_url_check",
+        "table": "registrations",
+        "definition": "CHECK (((photo_url IS NULL) OR (char_length(photo_url) <= 500)))"
+      },
+      {
+        "name": "no_self_connection",
+        "table": "connections",
+        "definition": "CHECK ((from_registration_id <> to_registration_id))"
+      },
+      {
+        "name": "connections_pkey",
+        "table": "connections",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "one_request_per_pair",
+        "table": "connections",
+        "definition": "UNIQUE (from_registration_id, to_registration_id)"
+      },
+      {
+        "name": "connections_from_registration_id_fkey",
+        "table": "connections",
+        "definition": "FOREIGN KEY (from_registration_id) REFERENCES registrations(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "connections_to_registration_id_fkey",
+        "table": "connections",
+        "definition": "FOREIGN KEY (to_registration_id) REFERENCES registrations(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "registrations_school_other_check",
+        "table": "registrations",
+        "definition": "CHECK (((school_other IS NULL) OR (char_length(school_other) <= 120)))"
+      },
+      {
+        "name": "school_allowed_values",
+        "table": "registrations",
+        "definition": "CHECK (((school IS NULL) OR (school = ANY (ARRAY['СУ „Отец Паисий“'::text, 'СУ „Димитър Маринов“'::text, 'Профилирана гимназия „Найден Геров“'::text, 'Професионална гимназия по производствени технологии'::text, 'Професионална гимназия по хранене и земеделие „Дмитрий Ив. Менделеев“'::text, 'Професионална гимназия по селско стопанство „Дунавска земя“ (с. Ковачица)'::text, 'Друго'::text]))))"
+      },
+      {
+        "name": "registrations_profession_category_check",
+        "table": "registrations",
+        "definition": "CHECK (((profession_category IS NULL) OR (profession_category = ANY (ARRAY['Гледане на възрастни/болни хора'::text, 'Домакинска помощ/почистване'::text, 'Строителство'::text, 'Промишленост/производство'::text, 'Земеделие'::text, 'Транспорт/шофьори'::text, 'Хотелиерство/ресторантьорство'::text, 'Здравеопазване'::text, 'IT/технологии'::text, 'Търговия/услуги'::text, 'Друго'::text]))))"
+      },
+      {
+        "name": "messages_body_check",
+        "table": "messages",
+        "definition": "CHECK (((char_length(body) >= 1) AND (char_length(body) <= 1000)))"
+      },
+      {
+        "name": "messages_pkey",
+        "table": "messages",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "messages_connection_id_fkey",
+        "table": "messages",
+        "definition": "FOREIGN KEY (connection_id) REFERENCES connections(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "messages_sender_registration_id_fkey",
+        "table": "messages",
+        "definition": "FOREIGN KEY (sender_registration_id) REFERENCES registrations(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "connections_status_check",
+        "table": "connections",
+        "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'accepted'::text, 'declined'::text, 'blocked'::text])))"
+      },
+      {
+        "name": "registrations_display_name_check",
+        "table": "registrations",
+        "definition": "CHECK (((display_name IS NULL) OR (char_length(display_name) <= 60)))"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "version": "20260915202244",
+      "name": "create_registrations_table"
+    },
+    {
+      "version": "20260915203018",
+      "name": "link_registrations_to_auth_users"
+    },
+    {
+      "version": "20260915203149",
+      "name": "create_public_registrations_view"
+    },
+    {
+      "version": "20260915203241",
+      "name": "fix_public_view_security"
+    },
+    {
+      "version": "20260916050634",
+      "name": "create_photos_storage_bucket"
+    },
+    {
+      "version": "20260916050808",
+      "name": "add_photo_url_to_registrations"
+    },
+    {
+      "version": "20260916050820",
+      "name": "add_photo_url_to_public_view"
+    },
+    {
+      "version": "20260916053435",
+      "name": "restrict_public_view_to_select_only"
+    },
+    {
+      "version": "20260916062929",
+      "name": "create_connections_table"
+    },
+    {
+      "version": "20260916091508",
+      "name": "add_school_other_column"
+    },
+    {
+      "version": "20260916091520",
+      "name": "migrate_old_school_values_and_constrain"
+    },
+    {
+      "version": "20260916091533",
+      "name": "add_school_other_to_public_view"
+    },
+    {
+      "version": "20260916092457",
+      "name": "add_profession_category"
+    },
+    {
+      "version": "20260916094640",
+      "name": "allow_recipient_to_decline_by_delete"
+    },
+    {
+      "version": "20260916131427",
+      "name": "add_missing_connections_index"
+    },
+    {
+      "version": "20260916134302",
+      "name": "create_messages_table"
+    },
+    {
+      "version": "20260916134325",
+      "name": "lock_down_messages_grants"
+    },
+    {
+      "version": "20260916142850",
+      "name": "add_blocking_to_connections"
+    },
+    {
+      "version": "20260916144124",
+      "name": "add_willing_to_help_flag"
+    },
+    {
+      "version": "20260916152556",
+      "name": "fix_infinite_recursion_in_matched_contact_policy"
+    },
+    {
+      "version": "20260916152730",
+      "name": "fix_cross_table_rls_recursion"
+    },
+    {
+      "version": "20260916153543",
+      "name": "add_display_name"
+    },
+    {
+      "version": "20260916172231",
+      "name": "fix_rls_perf_and_block_reinsert_bug"
+    },
+    {
+      "version": "20260916172431",
+      "name": "fix_connections_insert_self_recursion"
+    },
+    {
+      "version": "20260916172629",
+      "name": "revoke_anon_from_has_blocked_connection_between"
+    },
+    {
+      "version": "20260916173902",
+      "name": "allow_unblock_delete"
+    },
+    {
+      "version": "20261116190151",
+      "name": "public_registrations_security_invoker_hotfix"
+    }
+  ],
+  "issues": {
+    "issues": [
+      {
+        "id": "auth_leaked_password_protection",
+        "title": "Leaked Password Protection Disabled",
+        "description": "Leaked password protection is currently disabled.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+        "affected_count": 1,
+        "affected": [
+          {
+            "id": "auth_leaked_password_protection",
+            "resource": {
+              "type": "auth",
+              "name": "Auth",
+              "schema": null
+            },
+            "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+        "affected_count": 3,
+        "affected": [
+          {
+            "id": "authenticated_security_definer_function_executable_public_has_accepted_connection_with_target_id uuid",
+            "resource": {
+              "type": "function",
+              "name": "has_accepted_connection_with(target_id uuid)",
+              "schema": "public"
+            },
+            "detail": "Function `public.has_accepted_connection_with(target_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/has_accepted_connection_with`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_has_blocked_connection_between_a uuid, b uuid",
+            "resource": {
+              "type": "function",
+              "name": "has_blocked_connection_between(a uuid, b uuid)",
+              "schema": "public"
+            },
+            "detail": "Function `public.has_blocked_connection_between(a uuid, b uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/has_blocked_connection_between`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_my_registration_id_",
+            "resource": {
+              "type": "function",
+              "name": "my_registration_id()",
+              "schema": "public"
+            },
+            "detail": "Function `public.my_registration_id()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/my_registration_id`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "unused_index",
+        "title": "Unused Index",
+        "description": "Detects if an index has never been used and may be a candidate for removal.",
+        "severity": "info",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+        "affected_count": 3,
+        "affected": [
+          {
+            "id": "unused_index_public_connections_connections_to_registration_id_idx",
+            "resource": {
+              "type": "table",
+              "name": "connections",
+              "schema": "public"
+            },
+            "detail": "Index `connections_to_registration_id_idx` on table `public.connections` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_messages_messages_connection_id_idx",
+            "resource": {
+              "type": "table",
+              "name": "messages",
+              "schema": "public"
+            },
+            "detail": "Index `messages_connection_id_idx` on table `public.messages` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_messages_messages_sender_registration_id_idx",
+            "resource": {
+              "type": "table",
+              "name": "messages",
+              "schema": "public"
+            },
+            "detail": "Index `messages_sender_registration_id_idx` on table `public.messages` has not been used",
+            "severity": "info"
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ]
+  },
+  "supplemental": {
+    "indexes": [
+      {
+        "index": "connections_pkey",
+        "table": "connections",
+        "definition": "CREATE UNIQUE INDEX connections_pkey ON public.connections USING btree (id)"
+      },
+      {
+        "index": "connections_to_registration_id_idx",
+        "table": "connections",
+        "definition": "CREATE INDEX connections_to_registration_id_idx ON public.connections USING btree (to_registration_id)"
+      },
+      {
+        "index": "messages_connection_id_idx",
+        "table": "messages",
+        "definition": "CREATE INDEX messages_connection_id_idx ON public.messages USING btree (connection_id, created_at)"
+      },
+      {
+        "index": "messages_pkey",
+        "table": "messages",
+        "definition": "CREATE UNIQUE INDEX messages_pkey ON public.messages USING btree (id)"
+      },
+      {
+        "index": "messages_sender_registration_id_idx",
+        "table": "messages",
+        "definition": "CREATE INDEX messages_sender_registration_id_idx ON public.messages USING btree (sender_registration_id)"
+      },
+      {
+        "index": "one_request_per_pair",
+        "table": "connections",
+        "definition": "CREATE UNIQUE INDEX one_request_per_pair ON public.connections USING btree (from_registration_id, to_registration_id)"
+      },
+      {
+        "index": "registrations_one_per_user",
+        "table": "registrations",
+        "definition": "CREATE UNIQUE INDEX registrations_one_per_user ON public.registrations USING btree (user_id)"
+      },
+      {
+        "index": "registrations_pkey",
+        "table": "registrations",
+        "definition": "CREATE UNIQUE INDEX registrations_pkey ON public.registrations USING btree (id)"
+      }
+    ],
+    "table_grants": [
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "authenticated",
+        "table": "connections",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "authenticated",
+        "table": "messages",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "authenticated",
+        "table": "messages",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "anon",
+        "table": "public_registrations",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "public_registrations",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "anon",
+        "table": "registrations",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "authenticated",
+        "table": "registrations",
+        "privilege": "UPDATE"
+      }
+    ],
+    "custom_trigger_count": 0,
+    "anon_registrations_truncate_grant": true,
+    "authenticated_connections_truncate_grant": true
+  }
+}

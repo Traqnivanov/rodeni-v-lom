@@ -1,6 +1,6 @@
 # WORK audit — Supabase V1 readiness after restore
 
-> **CURRENT C0 — 05.12.2026:** Owner разреши само read-only preflight с „Да“. Резултатът е **PARTIAL / BLOCKED**, не schema/security PASS. Control API reports ACTIVE_HEALTHY, но SQL/catalog/migrations връщат 28P01; issues checks са unavailable с hibernated reason. Подробният текущ резултат е в края на този файл. Историческите schema/count/security findings от 16.11 по-долу не са преудостоверени.
+> **CURRENT C0 FOLLOW-UP — 05.12.2026:** след Owner `@Supabase` SQL/catalog достъпът вече работи през connector. Current SQL version е 17.11; 27 миграции, hotfix security_invoker и public/storage policy metadata са проверени. Първият C0 access blocker по-долу е исторически и вече не изисква browser login. **DB baseline verified; NOT V1/security PASS.** Full Auth settings и named isolated execution target остават непотвърдени. Snapshot: `c0-public-schema-metadata.json`; текущият follow-up е в края на този файл.
 
 
 **Дата:** 16.11.2026  
@@ -82,3 +82,56 @@ Current schema/constraints/policies/grants/function bodies, deployed view securi
 4. След достъпен актуален baseline: named isolated test target + конкретен migration/config/frontend diff за execution approval. Free plan и празен branch list сами не разрешават нов project, branch или разход. Local stack не е наличен като проверена runtime алтернатива в текущия executor.
 
 Този C0 резултат не променя Master §§123/125–136, A/§136 демото или B1–B8 продуктови статути. Текущият blocker е operational access/baseline verification, не повод за нов общ продуктов одит.
+
+
+## C0 follow-up след `@Supabase` — database metadata verified
+
+**Обхватът остава read-only.** Първата bounded SELECT след избора на connector вече върна `postgres` / role `postgres` / SQL server_version `17.11`, след което table/migration/policy/advisor reads успяха. Control API reports `17.11.0.003`, вместо предишния `17.6.1.166`. Причината за възстановяването/промяната не е доказана. WORK не е правил restore, restart, upgrade, DB password reset или config change. Browser sign-in вече не е нужен за DB metadata частта; не се иска повторно същото C0 разрешение.
+
+### Проверена текуща основа
+
+- Три public таблици: registrations, connections, messages; и трите имат RLS. Приблизителните `list_tables.rows` не са използвани като точни counts и не са запазени в snapshot.
+- **27 migrations**, включително `20261116190151 / public_registrations_security_invoker_hotfix`; view reloptions потвърждават `security_invoker=true`. Няма ново прилагане на hotfix-а.
+- `registrations_one_per_user` е unique index по `user_id`: one profile per Auth owner вече има техническа опора. Не се записва несъществуващ defect за липса на този index.
+- Current Root е legacy Lom enum + other text; Current е `city_abroad` text. Няма canonical locality/municipality tables, confirmed context/version/expiry model, private needs/trips, separate block/decline/rate ledger, operation receipts или staff/report model в public schema.
+- Realtime publication включва само messages. Три public SECURITY DEFINER helpers; current search_path е public. Public custom triggers: 0. Edge Functions/development branches: по последния metadata read няма listed такива.
+- Security/performance/health checks вече са `complete`. Security има warnings, не clean pass: leaked-password protection е изключено; три public SECURITY DEFINER helpers са executable от authenticated. Performance има три unused-index INFO findings; това не е инструкция да се премахват полезни indexes след reset/ниска активност. Health check няма reported issue в този scan, но не е end-to-end availability test.
+
+### Приоритети за промяна — findings, не изпълнени fixes
+
+| Приоритет | Catalog доказателство | Нужна реализация/проверка в изолираната среда |
+|---|---|---|
+| P0 — grants | anon има широки registrations grants, включително TRUNCATE; authenticated има широки registrations/connections grants. `has_table_privilege` потвърди съответните TRUNCATE grants. | Least-privilege grants + explicit API boundary. RLS не защитава table-wide TRUNCATE; това не доказва достижим anonymous HTTP exploit и такъв не е опитван. Никакъв TRUNCATE/write не е изпълняван. |
+| P0 — photos | `photos` bucket е public; objects SELECT policy допуска anon/authenticated за целия bucket. | Private/gated avatars и ownership rules с coordinated frontend adapter; няма public URL shortcut. Object names/URLs/снимки не са извличани. |
+| P0 — block/pair integrity | Connections unique е ordered `(from,to)`. DELETE policy позволява pending/blocked row да се изтрие от която и да е страна. UPDATE predicate не заключва immutable pair columns/status transitions; няма custom trigger за това. | Separate directional block и unordered pair/atomic actions; тест другата страна да не може да свали чужд block или да пренапише pair IDs. Това е catalog risk, не production write exploit test. |
+| P0 — eligibility/contact | Nullable age check е 14..120; age_consent true. Connection INSERT проверява sender ownership/block, но не всички V1 18+/confirmed/onboarded/inbound/decline/rate/reason gates. | Server-authoritative V1 eligibility/contact boundary; 5/24h и 90 дни + нова причина, без директни bypass mutations. |
+| P0 — accepted access | Message policies и accepted helper гледат accepted status/participation; няма общ V1 account/session/отделен directional block contract. | Read/send/realtime/reconnect gate tests, включително противоположен blocked pair, restriction, removal и stale session. |
+| P1 — helper surface/Auth | Трите public SECURITY DEFINER helpers са callable от authenticated; password leak protection disabled. | Dependency review и private helpers/controlled wrappers + provider security setup. Не се revoke-ват blind helpers, използвани от legacy RLS. |
+
+Тези findings блокират official V1 release, но не означават доказан пробив или текущо четене на чужди records. Anonymous row-access security test и дву-account abuse tests не са изпълнявани. Public view SELECT grants сами не означават row leak, когато underlying RLS е deny; `security_invoker=true` е потвърден, но HTTP/role negative tests остават C/D.
+
+### Възпроизводимо metadata evidence
+
+`review/c0-public-schema-metadata.json` съдържа table/column/constraint/policy/view definitions, function body fingerprints/config/ACL, grants/indexes, storage bucket settings, publication, migration ledger и advisor results. Няма user/profile/message/Auth row values, object paths, keys или пароли.
+
+SHA-256 на JSON с sorted keys / compact separators / UTF-8: `abea1399148ee71a94c93f0e5e80e2e1210dc64bf9d3d316e09fc7bcc4b25711`.
+
+Това е **проверен catalog snapshot**, не complete Supabase project backup или Auth configuration fingerprint. Допълнително прочетените helper definitions не показват нова enforcement система; запазените body hashes служат за сверка при последващ diff.
+
+### Оставащи C0 граници и конкретно продължаване
+
+1. Public Auth flags са потвърдени по-рано; exact password/session/MFA/SMTP/redirect settings не могат да се обявят за проверени от schema/advisor scan. Пълните config allowlists остават отделна metadata задача, не permission за промяна.
+2. Предложен cloud test target: **нов отделен project `rodeni-v-lom-v1-test`, eu-central-1**; не съществува по силата на този документ. Организацията се потвърждава от Owner преди organization-specific availability/cost quote. Не се обещава Free slot или цена, не е извършен cost confirmation/create/upgrade.
+3. След confirmed organization и quote: точна среда/разход/ограничения за Owner approval. След това versioned staging foundation diff и V01–V18 proof, като B1–B8 остават със собствените си статути. Няма локална Docker/Supabase runtime, доказана в този executor; не се твърди local fallback PASS.
+4. Main/live/production DB не се променят за удобство на теста. Най-напред least privilege/private photos/eligibility/pair access в изолираната среда; coordinated integration преди promotion. Browser takeover за стария access blocker е отпаднал; продължението е през connector.
+
+Remediation references: [Supabase password protection](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection), [SECURITY DEFINER callable warning](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable), [PostgreSQL 17 RLS / table-wide operations](https://www.postgresql.org/docs/17/ddl-rowsecurity.html). Нито една препоръка за grants/storage/Auth не е изпълнена в работещия project.
+
+
+### Test-target availability/cost follow-up — organization confirmed
+
+Owner отговори „Същата организация Popitai Lom“ на изричното предложение само за availability/cost проверка. Потвърденият target organization е `wdhwmrdtancxhmnwdayv`. `get_cost(type=project)` върна `{type: project, recurrence: monthly, amount: 0}`. Това е нулева посочена месечна цена за create-project, не разрешение за създаване, платен upgrade или гаранция за бъдеща цена/usage. `confirm_cost` и `create_project` не са извиквани.
+
+Project listing, филтриран само до избраната организация: два existing projects със statuses ACTIVE_HEALTHY и INACTIVE; името `rodeni-v-lom-v1-test` не е заето в този списък. Другият project не е преизползван, възстановен или променян. Това не резервира slot и не доказва окончателен capacity acceptance преди create call.
+
+**Готово за отделно Owner решение:** създаване само на нов празен `rodeni-v-lom-v1-test`, organization `wdhwmrdtancxhmnwdayv` / Popitai Lom, region eu-central-1, quoted amount 0/month. Ако услугата поиска ненулев разход, upgrade или несъвместима промяна — stop преди commitment. Няма data cloning/real users/production migration. След readiness на новия project следва reviewable staging migration/config diff; текущото разрешение все още е read-only и не разрешава DDL/auth/storage changes дори в бъдещия test project.

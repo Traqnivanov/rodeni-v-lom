@@ -10295,3 +10295,9 @@ R.E. проверява допустим accepted човек с реална Gui
 
 
 **C0 READ-ONLY CHECKPOINT — 05.12.2026 (НЕ НОВ ПРОДУКТОВ ДОГОВОР):** Owner „Да“ разреши проверката на `mqilvavuzbsscsfhtuub` без writes/restore/config changes. C0 е PARTIAL/BLOCKED: control API reports ACTIVE_HEALTHY, Free plan/no branches/Edge Functions; SQL/catalog/migrations връщат 28P01 и issues checks са unavailable/hibernated. Публични Auth flags са прочетени без private rows; dashboard fallback изисква вход. Няма current schema/security PASS, repair, test-target creation или C execution permission. State §1B и `review/supabase-v1-readiness.md` C0 пазят evidence и resume на вече разрешения read-only scope след browser sign-in; не се отваря наново продуктът.
+
+
+**C0 FOLLOW-UP СЛЕД `@Supabase` — 05.12.2026 (READ-ONLY EVIDENCE):** SQL/catalog вече са достъпни, PostgreSQL 17.11 / 27 migrations; hotfix security_invoker и current policies/grants/storage/realtime са проверени. Първият access blocker е исторически и browser login не е нужен за DB metadata. Advisor checks complete не са V1/security PASS; grants/public photos/14+/pair-block-contact gaps са описани в `review/supabase-v1-readiness.md` и safe catalog snapshot. Full Auth config и isolated target са pending. State §1B държи organization confirmation/cost quote преди отделно create/execution approval. Няма new product policy, migration, repair, upgrade или live промяна от тази проверка.
+
+
+**C0 TEST-TARGET QUOTE — 05.12.2026:** Owner потвърди Popitai Lom / `wdhwmrdtancxhmnwdayv` само за cost/availability. Provider quote за project е 0/month; proposed `rodeni-v-lom-v1-test` не е в listing. Няма create/confirm_cost/upgrade или mutations. Следва отделно Owner create решение за празен test project в eu-central-1; readiness и reviewed execution diff са последващи gates. Не превръщай organization selection или нулевата quote в permission за writes/production.
