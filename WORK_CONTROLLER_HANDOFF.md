@@ -1,6 +1,6 @@
 # WORK CONTROLLER HANDOFF — „Родени в Лом“
 
-## CURRENT OVERRIDE — 05.12.2026 — PACKAGE A СВЪРЗАН REGISTERED REVIEW
+## CURRENT OVERRIDE — 05.12.2026 — REGISTERED REVIEW И ПОДГОТВЕН REAL IMPLEMENTATION PACKAGE
 
 **LATEST BOUNDED CHECKPOINT / §136:** Owner „Ок направи нужните промвни“ след engine доклада. Общностният контекст остава видим при active need/no-person; Root/Community/Current scope не се смесват с topic/route availability. Лично Пътувам е видим active context в За теб. Няма generic повторна need подкана върху активен intent; другият поддържан вид има отделен вход. Три основни action cards; допълнителният собствен status е компактен supporting context. 13 state + 11 render regression groups и limited local browser QA; не е final visual/backend PASS. Evidence: `review/package-a-verification.md`.
 
@@ -8,7 +8,7 @@ Owner разреши продължаване след implementation plan и з
 
 **Evidence:** `review/package-a-verification.md`; 13 автоматизирани scenario groups и browser flow проверки. Embedded narrow layouts не са real-device или Owner mobile visual PASS.
 
-**CURRENT NEXT:** единен Owner review и bounded corrections в същия flow → B действителни blockers по `review/community-implementation-plan.md` → C отделно backend/security разрешение → D final polish/QA. Не отваряй отново §§123/125–135 и не започвай Screen 1 отначало. Останалите overrides са исторически, когато NEXT противоречи на този и State §1B.
+**CURRENT NEXT:** B preparation/C technical пакетът е в `review/community-implementation-plan.md` §§8–14 (WORK proposal, не Owner-approved mutations/policies). Следва отделно разрешен **C0 read-only preflight** на `mqilvavuzbsscsfhtuub`, без restore/writes/config/data/private row export. C0 установява actual baseline и точен isolated test target; после отделно execution разрешение за reviewable diff. B1–B8 remaining groups са краен регистър; password 12 chars/roles/decline/rate са вече затворени. Не избирай session стойности, Travel cardinality/safety, ranking/cooldown/NBQ или deletion retention от предложението без решение. Не превръщай последното „Ок работи“ за подготовката в C0/C writes approval. A/§136 остава работещ simulator с bounded corrections; C/D/E остават преди official promotion.
 
 **Защитено:** main `0c281f18ba58d04d18759fc1e038cf227bca9b45`, Screen 1 `6cce5f45a579265405b7bed8caabfb2a578ed9c0`, live `index.html`, Supabase. Частният onboarding review Site е preview surface, не production сайта. Няма final visual freeze, working backend, real communication или release approval.
 

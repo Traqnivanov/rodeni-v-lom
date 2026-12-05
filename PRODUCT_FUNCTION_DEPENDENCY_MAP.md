@@ -1,11 +1,11 @@
 # PRODUCT FUNCTION DEPENDENCY MAP — „Родени в Лом“
 
-**Последна актуализация:** 08.10.2026
+**Последна актуализация:** 05.12.2026
 **Статус:** ЗАДЪЛЖИТЕЛЕН ОПЕРАТИВЕН ИНДЕКС НА ОДОБРЕНИТЕ ФУНКЦИИ
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–135 остават; §136 уточнява presence/person и bounded За теб поправките след Owner решение. Package A е разрешен за свързана локална review реализация; state/flow доказателствата са в `review/package-a-verification.md`. Нови продуктови политики не са добавени. State §1B държи CURRENT NEXT: Owner review/поправки → B реални blockers → C отделно backend/security разрешение → D финален visual QA. Progressive/Owner-safety не отпадат. Simulator PASS не доказва real eligibility/permissions/RLS/Auth, mobile/Owner visual или release PASS.
+> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–136 остават валидни. Package A/§136 е simulator evidence; B/C WORK подготовката е в `review/community-implementation-plan.md` §§8–14, с осем remaining groups и C0–C5/D/E gates. Password 12 chars, staff role boundaries и request/permission rules не се отварят наново. Session values/Travel search cardinality/останалите предложения не са approved. State §1B държи CURRENT NEXT: отделно разрешен C0 read-only project inventory преди named test target/execution; никакви Supabase mutations, promotion или backend/visual PASS от този planning checkpoint.
 
 ## 1. Защо съществува този файл
 
