@@ -1,7 +1,7 @@
 # PROJECT STATE — „Родени в Лом“
 
-**Актуализирано:** 27.09.2026  
-**Branch:** `main`  
+**Актуализирано:** 05.12.2026
+**Документална работна линия:** `work/registered-onboarding-review`; `main` е отделният непроменен canonical/production baseline.
 **Роля на този файл:** кратък текущ handoff. Не е пълна история и не заменя Master-а.  
 **Единствен входен файл:** `START_HERE.md`.
 
@@ -20,10 +20,35 @@
 - При затваряне на значим checkpoint се записва кой е дал посоката, кой е работил/анализирал, кой е одобрил, кой е записал, какво се заменя/уточнява, implementation/evidence при нужда и точният NEXT.
 - След значим checkpoint се изпълнява **SYNC GATE**: State → Master → Dependency Map → WORK/Handoff/active tracker при нужда → проверка за стар конфликтен NEXT.
 - Git history/Issues са evidence и operational history; не заменят каноничните решения.
-- Текущият продуктов NEXT е **едно Owner решение за exact result human copy (§122)** преди ограничен mobile visual/flow QA на Screen 1 след Owner-approved §§117–120. §120 human-language и unverified Root result/CTA са реализирани само в review candidate; final mobile/Owner freeze още не са минати.
+- Историческият Screen 1 NEXT от 27.09 е **едно Owner решение за exact result human copy (§122)** преди ограничен mobile visual/flow QA на Screen 1 след Owner-approved §§117–120. §120 human-language и unverified Root result/CTA са реализирани само в review candidate; final mobile/Owner freeze още не са минати.
 
 
-## 1B. ACTIVE ENVIRONMENT / WORK LANE — 26.09.2026
+## 1B. ACTIVE ENVIRONMENT / WORK LANE — 05.12.2026
+
+### CURRENT — последно Owner решение и проверено състояние
+
+**Целта остава:** самостоятелна community полза и доверие; един R.E.; exact Root в България → derived municipality Community, Current по света → причина/момент → допустим човек/информация/помощ/действие. Лом е пилотът. След community доверие бъдещият Services слой и Иванов Ремонти запазват §113 стратегическата си роля; §89 не ги отменя, а ги изключва от текущия community prototype.
+
+- **ROLE:** WORK CONTROLLER, втори след Owner; не избира сам нов продукт, политика, schema, live release или staff права.
+- **ACTIVE registered review/doc:** `work/registered-onboarding-review`. Screen 1 остава отделно в `work/screen1-current`; frozen е reference. Не се започва Screen 1 отначало.
+- **Логически одобрено:** §123 minimum onboarding; §§125–126 Travel/Guidance и Guidance lifecycle; §§127–129 първи За теб/registered Карта/Хора empty-relationship; §§130–134 context/permission/Travel/request transitions и явен date window; §135 recovery след прекъсване/повторен вход. Master пази точните договори. По-ранното handoff „Ок“ не е основание за §130; отделното „Ок така“ е.
+- **PREVIOUS LOGICAL CHECKPOINT — 04.12.2026 / §135:** при expired session частното действие спира; след същия account се възстановява налична допустима чернова и се сверява state без auto replay; при друг account няма чужд draft; explicit logout чисти локалния draft; completed/expired need/trip/request не се възкресява; unverified email/incomplete onboarding водят към съответната стъпка. Session lifetime/„Запомни ме“ не са избрани.
+- **IMPLEMENTATION PERMISSION — 05.12.2026:** след представения delivery plan и защитения handoff Owner каза „Сега вече имаш, вс за да продължиш“. WORK продължи с Package A в същата registered review линия. Това е разрешение за свързания локален simulator и частния review преглед; не е нов product contract, одобрение на B/C, backend или production release.
+- **Реализирано в Package A:** наличните onboarding и За теб са свързани чрез един browser-local state; реални demo секции За теб/Карта/Хора/Ти; независими Guidance/travel need/лично Пътувам с optional return/help; request preview/pending/accept/decline/withdraw/obsolete; accepted-only пробен чат; context/permissions/expiry/recovery. Root Ковачица остава различен от Community Лом. Fixtures са изрично обозначени, не real R.E./Auth/DB/RLS. Evidence и граници: `review/package-a-verification.md`.
+- **LATEST OWNER / ENGINE CHECKPOINT — 05.12.2026 / §136:** след доклада Owner разреши нужните bounded поправки. Community presence и допустима лична възможност са различни; safe community context остава при active need/no-person, без нови counts или inference за скрит човек. Лично Пътувам вече участва в За теб; generic повторното питане е заменено с ясно отделна need entry. Максимум три основни action cards, supporting context отделно. 13 state + 11 render scenario groups; browser evidence и QA limits са в `review/package-a-verification.md`. Нови backend/ranking/session правила не са одобрени.
+- **CURRENT AUDIT — 04.12.2026:** `review/community-logical-completeness-audit.md` вече различава основната consumer пътека от пълното завършване. Проверени са всички 15 Markdown документа, техните статути/зависимости и Git diff спрямо началния checkpoint. Основната стратегическа посока е запазена. Реалното процесно отклонение е раздробяване на договорите/дублирани NEXT без implementation; Admin/Owner safety и progressive context не бива да изчезват от completion scope. Това е WORK finding, не нов Owner-approved продуктов договор.
+- **REAL IMPLEMENTATION PACKAGE — 05.12.2026:** след Owner „Ок работи“ WORK свери approved/legacy capabilities и подготви единния B/C пакет в `review/community-implementation-plan.md` §§8–14: осем remaining groups, reuse/replacement map, proposed data/API boundaries, C0–C5/D/E slices, V01–V18 и promotion/rollback. Това е WORK предложение, не schema/session/Travel policy approval. 12-character password и role boundaries са вече затворени; travel-search cardinality е explicit remaining choice, не подразбиращ се simulator constraint. Public avatar helper/legacy auth/auto-accept/raw profile reads изискват координирана замяна. Няма външен Supabase достъп, нов runtime или deployment от този пакет.
+- **C0 FOLLOW-UP — 05.12.2026 / след `@Supabase`:** connector SQL вече работи; current SQL 17.11 / control 17.11.0.003. Проверени са 3 public tables с RLS, 27 migrations, `security_invoker=true` hotfix, policies/grants/indexes/storage/realtime и complete advisor checks. Catalog snapshot: `review/c0-public-schema-metadata.json`; current findings/граници: `review/supabase-v1-readiness.md` follow-up. Първият 28P01/hibernated blocker е исторически; няма нужда от browser login за DB metadata. Ние не сме правили restore/upgrade/reset или writes. Основата е проверена, но V1/security PASS няма: широки grants, public photos, legacy 14+, incomplete pair/block/contact gates; full Auth config и isolated target още не са потвърдени.
+- **TEST TARGET QUOTE — 05.12.2026:** Owner потвърди организация `Popitai Lom` / `wdhwmrdtancxhmnwdayv` само за availability/cost. Quote за project е amount 0/month; proposed `rodeni-v-lom-v1-test` не присъства в organization listing. Няма create/confirm_cost/upgrade/reservation или writes. Двата existing projects не са преизползвани; runtime capacity acceptance не е гарантирано от quote.
+- **TEST PROJECT CREATED — 05.12.2026 / Owner „Да“:** празният `rodeni-v-lom-v1-test` / `nomdvyuayltakypqpcrp`, Popitai Lom / `wdhwmrdtancxhmnwdayv`, eu-central-1 е създаден след повторна 0/month quote. Отделен get_project потвърди ACTIVE_HEALTHY / reported PG17.12.0.002; public tables/migrations/Edge Functions са празни, organization остава free. `review/test-environment.json` пази target/production guard без credentials. Няма schema/data/Auth/Storage mutations, clone, paid upgrade или production промяна. Production PG17.11 и test PG17.12 не са обявени за идентични.
+- **CURRENT NEXT:** подготви reviewable локален staging foundation migration/config diff и acceptance tests върху verified catalog: least privilege/private photos/canonical context/18+/pair-block-contact boundaries. Target е само `nomdvyuayltakypqpcrp`; protected production е `mqilvavuzbsscsfhtuub`, без fallback. След готов конкретен diff — отделно Owner execution approval за точните test mutations. Не искай отново разрешение за празния create, не създавай втори project и не приемай create approval за DDL/data/Auth/Storage approval. B1–B8/C/D/E остават със своите gates; main/live/Screen 1 не се пипат.
+
+- **QA ПРЕДИ PROMOTION:** Screen 1 exact/broader/suppressed/unverified/registration и честен fallback без км; onboarding pending/missing/unverified/error/retry/blocked; всички registered transitions, no-result, OFF/block/decline/limit, concurrency/expiry/recovery; 360/390/412, first viewport/CTA, scroll/keyboard/focus/touch/contrast, човешки copy и end-to-end. Technical pass ≠ visual PASS ≠ Owner approval. Финален polish е след логически свързаната пътека; текущата QA задлъжнялост не е изтрита.
+- **BACKEND / INFRA:** C0 follow-up има current DB catalog evidence, не само исторически 16.11 facts; hotfix е преудостоверен, exact user/data counts не са извличани или публикувани. Full Auth config/test target не са потвърдени. Advisor complete ≠ security/technical PASS. Read-only permission не е mutation approval.
+
+- **DO NOT TOUCH:** main/production `index.html`, live, Supabase, frozen; новите review договори не са promoted в main. Историческият restore/hotfix не разрешава нови DB действия.
+
+### SCREEN 1 HISTORICAL LANE (still open)
 
 - **Canonical truth:** `main`
 - **ACTIVE Screen 1 work + QA:** `work/screen1-current`
@@ -229,22 +254,9 @@ Master §§101–112 пазят тестовата линия, която веч
 - Законността и нормативното съответствие са hard constraint, не продуктова опция.
 - За minors/safety първо се прилага задължителната правна рамка; само допълнителните ограничения над законовия минимум са продуктово/safety решение.
 
-## 4. Текущ Supabase checkpoint
+## 4. Supabase — historical verification, не текущ runtime статус
 
-Проект: `mqilvavuzbsscsfhtuub`.
-
-Последно проверено:
-- `registrations`: 2 тестови реда;
-- `connections`: 1 тестов ред;
-- `messages`: 0;
-- основните таблици са с RLS.
-
-Security Advisor:
-- ERROR: `public.public_registrations` е SECURITY DEFINER view;
-- WARN: SECURITY DEFINER helper функции изискват review на executable scope;
-- WARN: leaked password protection е disabled — релевантно, ако бъде избран password auth.
-
-Нищо по тези точки не се променя автоматично без отделно предложение/одобрение.
+Последната разрешена проверка/промяна е от 16.11.2026, обобщена в §1B и `review/supabase-v1-readiness.md`. Предишният SECURITY DEFINER view ERROR е отстранен с Owner-approved `20261116190151`; не го възкресявай като непоправен проблем. Helper grants, leaked-password protection, anon client test, 18+, contact gates и privacy-safe aggregate/UI остават за implementation/security review. Историческите 2/1/0 counts и ACTIVE_HEALTHY не са нова проверка към 04.12.2026. Без ново Owner разрешение няма Supabase mutation.
 
 ## 5. Отворени P0 решения преди full implementation
 

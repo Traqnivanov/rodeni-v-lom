@@ -1,9 +1,11 @@
 # PRODUCT FUNCTION DEPENDENCY MAP — „Родени в Лом“
 
-**Последна актуализация:** 27.09.2026
+**Последна актуализация:** 05.12.2026
 **Статус:** ЗАДЪЛЖИТЕЛЕН ОПЕРАТИВЕН ИНДЕКС НА ОДОБРЕНИТЕ ФУНКЦИИ
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
+
+> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–136 остават валидни. Package A/§136 е simulator evidence; B/C WORK подготовката е в `review/community-implementation-plan.md` §§8–14, с осем remaining groups и C0–C5/D/E gates. Password 12 chars, staff role boundaries и request/permission rules не се отварят наново. Session values/Travel search cardinality/останалите предложения не са approved. State §1B държи CURRENT NEXT: C0 SQL/catalog baseline вече е проверен след `@Supabase`; full Auth config/test target остават; organization е потвърдена, project quote 0/month; Owner разреши празния create и `nomdvyuayltakypqpcrp` е ready/empty; следва reviewable staging diff и отделно exact mutation approval; никакви Supabase mutations, promotion или backend/visual PASS от този planning checkpoint.
 
 ## 1. Защо съществува този файл
 
@@ -112,7 +114,9 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 
 След регистрация: `потвърждение на контекста → minimum onboarding → „За теб“`, воден от активна нужда/момент и текущото място. R.E. използва exact Root и municipality Community като фон; при реална причина може да даде обяснимо Opportunity и едно действие само през приложимите privacy/permission/safety gates. Не обещаваме хора/услуга/известие, защото публично има 5+; ако няма допустима възможност сега, няма измислен човек или feed за запълване.
 
-**Идеи, не одобрена имплементация:** конкретен Opportunity copy/layout за „За теб“, „тиха мрежа“ и нов notification trigger. Старият §120 exact result copy е действащ до отделно Owner решение за §122 предложения; въпросът е CURRENT NEXT в State §1B. Не започвай Screen 2 от този запис.
+**OWNER CHECKPOINT 08.10.2026:** Одобрен е отделен minimum-onboarding screen contract след email confirmation (Master §123): Identity → Root review/edit → Current review/edit → едно потвърждение → `За теб`. Private pending не е trusted identity, aggregate или matching. При липсваща чернова се попълват Root/Current; unverified Root изисква canonical избор. Review прототипът е само в `work/registered-onboarding-review`, без backend. Това разрешение не одобрява конкретен `За теб` Opportunity layout, production, DB или Supabase. Уникалността се проверява във всяка следваща стъпка според §§82/90.
+
+**Идеи, не одобрена имплементация:** конкретен Opportunity copy/layout за „За теб“, „тиха мрежа“ и нов notification trigger. Старият §120 exact result copy е действащ до отделно Owner решение за §122 предложения; въпросът е CURRENT NEXT в State §1B. Това старо ограничение е преодоляно само за одобрения onboarding contract от 08.10; `За теб` съдържанието остава отделна задача.
 
 ## 4. Каноничен регистър на функциите и зависимостите
 
@@ -146,7 +150,7 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Minimum onboarding | Име/прякор → Откъде си? → Къде си сега? | ако Root/Current вече са въведени, те се потвърждават/редактират, не се искат от нулата |
 | Explain-while-asking | Всеки въпрос казва защо се задава, каква полза отключва и какво следва | human question, benefit hint, input, forward cue, конкретен CTA |
 | Root | User избира точно canonical населено място. То определя exact Root; municipality се извежда автоматично и определя community membership. **§116:** exact Root identity и Community identity се показват като отделни човешки нива; областта остава слаб резервен context | Master §§67, 70, 75, 115, 116; official locality→municipality mapping; Context Engine; privacy; Sofia special research gate |
-| Current Location | Отделен signal от Root | public preview, Context Engine, Travel, privacy |
+| Current Location | Отделен signal от Root; §130 user-confirmed редакция/потвърждение, без автоматична промяна на нужда/Travel/accepted връзки; 12-месечен expiry не се отменя от failed save | public preview, Context Engine, Travel, privacy |
 | Hybrid locality resolution | Fast local suggestions + explicit fallback + canonical locality identity | избрана държава, validation, cache, unresolved locality не дава exact-locality opportunity |
 | School signal | Допълнителен context signal, не задължителен minimum onboarding field | може да участва в matching, без автоматично да се показва на stranger |
 | Profession signal | Допълнителен capability/context signal, не автоматична оферта | progressive asking, visibility, hard separation from Services |
@@ -163,8 +167,8 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Visibility ниво 1 | Public user вижда карта и privacy-safe aggregates | без имена, снимки и индивидуални профили |
 | Visibility ниво 2 | Registered stranger вижда кратка contextual card само при силна причина | не пълен профил; минимални полета; permissions/safety |
 | Visibility ниво 3 | Accepted connection отключва комуникация | не отключва автоматично телефон, email, точен адрес или всички данни |
-| `open_to_strangers` | Default OFF; управлява нов inbound contact | OFF остава в aggregate; outbound е възможен; accepted връзките остават |
-| Connection pair | Максимум една active relationship за unordered pair A+B | atomic backend enforcement при implementation |
+| `open_to_strangers` | Default OFF; управлява нов обикновен inbound contact; §131 успешно OFF не отменя получени pending и accepted; Travel-help permission остава отделно; unknown write се сверява | OFF остава в aggregate; outbound е възможен; accepted връзките остават |
+| Connection pair | Максимум една active relationship за unordered pair A+B; §133 отпаднало основание приключва pending без пренасочване; не е decline и не нулира pause/block/rate; concurrent accept проверява authoritative state | atomic backend enforcement при implementation |
 | Decline | 90 дни pause за същата двойка | след това нова заявка само при нова реална причина |
 | Block | Отделен safety механизъм; прекъсва discovery/contact | не е „Премахни от моите хора“; само blocker може да unblock |
 | Outbound limit | Максимум 5 нови outbound заявки за 24 часа във V1 | abuse prevention, atomic enforcement |
@@ -174,8 +178,8 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Private chat | Само при accepted relationship | основен вход „Хора“ → човек → „Пиши“; не е постоянен tab |
 | Messages indicator | В „Твоите хора“ може да има кратък индикатор за непрочетено | без preview feed на целия последен текст; privacy |
 | Report | Отделно действие при човек/връзка и вход към safety process | не е block; staff scope; audit; exceptional chat access само при case |
-| „Пътувам“ | Structured temporary context: От, До, дата/период, optional return и optional малка помощ | автоматично изтичане; не е постоянен профилен факт; управлява се през „Ти“ |
-| „Търся човек, който пътува“ | Active need: От, До, около коя дата | не се пита публично какво точно трябва; стартира се през „За теб“ |
+| „Пътувам“ | Structured temporary context: От, До, дата/период, optional return и optional малка помощ; §132 edit потвърждава отново помощта, преоценява зависимите предложения/неприети заявки и затваря невалидните без пренасочване | автоматично изтичане; не е постоянен профилен факт; управлява се през „Ти“ |
+| „Търся човек, който пътува“ | Active need: От, До, точна дата или явен период (§134); времево пресичане без скрито ±N разширяване | не се пита публично какво точно трябва; стартира се през „За теб“ |
 | Travel matching | Маршрут → дата → допълнителна помощ → community context при равни кандидати | отделно travel permission; без превоз на хора |
 | Community Guidance | Информация, съвет и насока | не е платена услуга и не влиза автоматично в Services |
 | Notifications | По-строги от in-product показването | отделно permission; не се обещава push без разрешение |
@@ -184,6 +188,16 @@ R.E. обединява Context Engine, Root Graph, Opportunity logic/model и p
 | Admin/Owner | Най-висока application роля; управлява system/service/roles/infrastructure | protected staff auth, DB-backed role, audit |
 | Moderator | По-ниска community/safety operational роля | няма role management, service/business, hard delete, infrastructure или general chat access |
 | Admin/Owner exceptional access | Само при конкретен report/dispute/safety/security/legal case | минимален, audit-ван достъп; Moderator няма общ достъп |
+
+## 4A. HISTORICAL OWNER PROCESS CHECKPOINT — 21.10.2026 (посоката §124 остава; NEXT е State §1B)
+
+Довършва се логическият договор за целия основен път, преди финалното визуално шлайфане. Одобреният §123 onboarding води към първия реален `За теб` резултат; публичният диапазон не дава разрешение за показване на човек. Активният NEXT е §90 анализ на `За теб` по одобрения §75 приоритет и §87 no-result resolver, включително всички редове от decision matrix по-долу. После се затварят зависимите `Карта`, `Хора`, `Ти`, requests/Travel/recovery пътеки с отделни Owner решения. Няма автоматично разрешение за implementation, services или notifications.
+
+QA дълг преди promotion: Screen 1 exact/broader/suppressed/unverified и registration; onboarding pending/missing/unverified/error/retry/blocked; 360/390/412 px, първи viewport и CTA, focus/touch/contrast, privacy и човешка полезна уникалност. Syntax/data ≠ visual PASS ≠ WORK approval ≠ Owner final approval. Виж Master §124 и State §1B.
+
+## 4B. HISTORICAL APPROVAL SNAPSHOT — 16.11.2026, Master §§125–126 (текущият contract остава)
+
+Зад `Посочи нужда` V1 има structured Travel (§73) и частна Guidance нужда (§§69/71): едно canonical място и тема, до една активна нужда, 30 дни след изрично потвърждение, редакция/приключване, честен no-match/status. R.E. преглежда първо релевантен accepted човек, после допустим непознат с доброволен Guidance signal и inbound ON. Единствено изричното действие изпраща нормална единична connection request; няма директен чат преди accept, автоматичен routing, публичен въпрос, broadcast, push или Services. Re-evaluation е само scoped и in-product; expiry/recovery и всички account/18+/block/decline/limit/permission gates са задължителни. Ако reliability липсва, по-лек вариант се връща за Owner решение, а 30-дневният flow не се пуска частично. Копие, visual, schema/RLS и production са отделни gates. Първоначалната проверка на 16.11 е видяла INACTIVE, но по-късно Owner е разрешил restore до ACTIVE_HEALTHY и view hotfix; това не е нов runtime статус. Актуалният исторически provenance и оставащите gates са State §1B/readiness audit. NEXT: first-entry `За теб` contract → ограничен demo review flow → WORK audit → Owner review.
 
 ## 5. Задължителен ред преди резултат или empty state в „За теб“
 

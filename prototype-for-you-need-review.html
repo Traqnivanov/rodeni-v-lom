@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="bg">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Родени в Лом · Свързан review flow</title><link rel="stylesheet" href="review/registered-review.css"></head>
+<body>
+<details class="review" id="review-controls"><summary>Review · свързано демо, без реални акаунти и изпращане</summary><div class="controls">
+<p>Примерни места и хора. Състоянието се пази само в този раздел на браузъра. Симулацията не доказва Auth, RLS или реални разрешения.</p>
+<label for="scenario">Пример за проверка</label><select class="choice" id="scenario"><option value="none">Без допустим непознат</option><option value="eligible">Допустим човек — фиксиран пример</option><option value="off">Получателят е OFF</option><option value="blocked">Блокирана двойка</option><option value="declined">Активна пауза след отказ</option><option value="limited">Лимит за нови заявки</option></select>
+<div class="control-buttons"><button type="button" class="secondary" data-review="trip-incoming">Молба по моето пътуване</button><button type="button" class="secondary" data-review="received-accept">Получателят приема</button><button type="button" class="secondary" data-review="incoming">Добави вече получена заявка</button><button type="button" class="secondary" data-review="error">Следващият запис да се провали</button><button type="button" class="secondary" data-review="unknown">Следващият запис: прекъснат отговор</button><button type="button" class="secondary" data-review="interrupt">Прекъсни сесията</button><button type="button" class="secondary" data-review="expire-need">Изтекла Guidance нужда</button><button type="button" class="secondary" data-review="expire-current">Остаряло „Сега“</button><button type="button" class="secondary" data-review="reset">Нова демо пътека</button></div><p id="review-state"></p>
+</div></details>
+<main class="shell"><header class="brand"><a href="prototype-for-you-need-review.html">Родени в Лом</a><span>Свързан преглед</span></header><div id="app"></div><p class="review-end">Демонстрационна пътека · няма реална регистрация, външно изпращане или сървърен запис.</p></main>
+<nav class="nav" aria-label="Основна навигация" id="nav"><div class="nav-inner"><button data-tab="home">За теб</button><button data-tab="map">Карта</button><button data-tab="people">Хора</button><button data-tab="you">Ти</button></div></nav>
+<script src="review/registered-review-map.js"></script><script src="review/registered-review-state.js"></script><script src="review/registered-review-ui.js"></script>
+</body></html>
