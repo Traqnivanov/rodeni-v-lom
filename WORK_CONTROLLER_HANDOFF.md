@@ -2,6 +2,8 @@
 
 ## CURRENT OVERRIDE — 05.12.2026 — PACKAGE A СВЪРЗАН REGISTERED REVIEW
 
+**LATEST BOUNDED CHECKPOINT / §136:** Owner „Ок направи нужните промвни“ след engine доклада. Общностният контекст остава видим при active need/no-person; Root/Community/Current scope не се смесват с topic/route availability. Лично Пътувам е видим active context в За теб. Няма generic повторна need подкана върху активен intent; другият поддържан вид има отделен вход. Три основни action cards; допълнителният собствен status е компактен supporting context. 13 state + 11 render regression groups и limited local browser QA; не е final visual/backend PASS. Evidence: `review/package-a-verification.md`.
+
 Owner разреши продължаване след implementation plan и защитения handoff с „Сега вече имаш, вс за да продължиш“. WORK реализира Package A върху двете налични демота: общ local state, четири секции, независими нужди/Пътувам, requests/accepted-only чат и recovery симулации. Това не е нов backend или product policy approval. Основата е `5014eaf8c2adf5ec946d2da9a1d1d4a1527f146d` в `work/registered-onboarding-review`.
 
 **Evidence:** `review/package-a-verification.md`; 13 автоматизирани scenario groups и browser flow проверки. Embedded narrow layouts не са real-device или Owner mobile visual PASS.

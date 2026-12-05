@@ -10274,3 +10274,18 @@ R.E. проверява допустим accepted човек с реална Gui
 **Критерии / уникалност:** стандартен recovery модел. Ползата за R.E. е continuity на изричното намерение през прекъсването, с повторна проверка дали действието още е актуално и разрешено. Без автоматичен replay, пренасяне между акаунти или нов декоративен UI. Atomic/idempotent enforcement, draft isolation/cleanup и реален mobile flow са implementation/QA gates.
 
 **NEXT / граница:** приложи документационния одит, възложен от Owner, към цялата цел — не само четирите consumer секции. Evidence и оставащият ограничен обхват са в `review/community-logical-completeness-audit.md`, актуалният checkpoint е State §1B. Одобрението на §135 не е одобрение на изводите/предложенията от одита като нови продуктови договори. Main/live/Supabase и отделната Screen 1 линия остават непроменени.
+
+
+# 136. [OWNER APPROVED][REGISTERED REVIEW] Общностно присъствие при липса на лична възможност
+
+**Дата:** 05.12.2026. **Owner решение:** след read-only доклада за изчезващия community контекст, пропуснатото лично Пътувам и повторния generic need prompt: „Ок направи нужните промвни“. Това разрешава bounded поправката на текущия registered review flow и частния му preview; не е backend/release или final copy/visual freeze approval.
+
+**Уточнение към §§83–88/126–127:** Community presence ≠ contactable person; no contactable person now ≠ nobody here. При активна нужда без допустим човек наличният допустим общностен контекст не изчезва. Той е кратък supporting context, не четвърта opportunity card и не нов registration hook. Числото се показва най-много веднъж за съответния personal place-pair snapshot; не се създават topic/route/permission бройки. Географският му обхват остава изричен и не доказва помощ по тема или пътуване по маршрут.
+
+При липса на допустим публичен резултат няма число, измислено наличие или извод „тук няма никого“. Не се разкрива дали конкретен човек е скрит поради OFF/block/decline/limit. Техническата грешка остава различна от suppressed/no-person; snapshot и freshness правилата не се отслабват. При остаряло Current числото е контекст за назованото последно потвърдено място, не твърдение за актуалното местонахождение на viewer.
+
+Активните Guidance/travel need пазят свой статус и управление. Лично Пътувам участва в За теб като active context със съществуващ маршрут/дата/връщане и управление, без да става need или да променя Current. Вместо generic повторно „Посочи нужда“ върху активен intent може да има ясно назован вход към другия поддържан вид нужда; това не създава нищо без explicit review/confirmation. При incoming + две needs + лично Пътувам се пазят максимум три основни action cards; допълнителният собствен status/management остава достъпен като компактен контекст. Няма нов R.E. ranking/cooldown/NBQ rule.
+
+**Уникален / жив:** различимостта е непрекъснатото свързване на доказуемо community присъствие → актуална причина → допустима лична възможност → действие. Aggregate не доказва online активност или обещан контакт; липсата на нова възможност не изтрива активното намерение. Няма fake activity, профили или filler.
+
+**Implementation/evidence:** bounded changes в `review/registered-review-ui.js`/CSS и render regressions; `review/package-a-verification.md` пази точните проверки и ограничения. Само `work/registered-onboarding-review`; main/live/Screen 1/Supabase и оставащите B/C/D gates са непроменени. Operational NEXT остава State §1B.
