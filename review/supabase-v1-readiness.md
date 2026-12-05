@@ -135,3 +135,24 @@ Owner отговори „Същата организация Popitai Lom“ н�
 Project listing, филтриран само до избраната организация: два existing projects със statuses ACTIVE_HEALTHY и INACTIVE; името `rodeni-v-lom-v1-test` не е заето в този списък. Другият project не е преизползван, възстановен или променян. Това не резервира slot и не доказва окончателен capacity acceptance преди create call.
 
 **Готово за отделно Owner решение:** създаване само на нов празен `rodeni-v-lom-v1-test`, organization `wdhwmrdtancxhmnwdayv` / Popitai Lom, region eu-central-1, quoted amount 0/month. Ако услугата поиска ненулев разход, upgrade или несъвместима промяна — stop преди commitment. Няма data cloning/real users/production migration. След readiness на новия project следва reviewable staging migration/config diff; текущото разрешение все още е read-only и не разрешава DDL/auth/storage changes дори в бъдещия test project.
+
+
+### Empty isolated test project — Owner approved and created, 05.12.2026
+
+Owner „Да“ след точния въпрос за само празен test project в Popitai Lom, Франкфурт, quoted 0/month. Cost е проверен повторно: amount 0/month; matching test name не е съществувало преди create. `create_project` е извикан веднъж, без cost-confirmation ID, paid upgrade или production action.
+
+| Поле | Проверен резултат |
+|---|---|
+| Име / reference | `rodeni-v-lom-v1-test` / `nomdvyuayltakypqpcrp` |
+| Organization / region | Popitai Lom / `wdhwmrdtancxhmnwdayv` / eu-central-1 |
+| Status | `ACTIVE_HEALTHY`, потвърден с отделен `get_project` след create |
+| Version / plan | Reported Postgres `17.12.0.002`; organization все още free / tier_free |
+| Empty application baseline | Public tables: няма; migration ledger: празен; Edge Functions: няма |
+| Разрешение | Само създаване на празния project и read-only readiness verification; никаква V1 DDL/data/Auth/Storage конфигурация не е прилагана |
+| Production guard | `mqilvavuzbsscsfhtuub` е отделен и защитен; няма fallback, clone или mutation към него |
+
+`review/test-environment.json` пази target identity/guard metadata без ключове или пароли. Не е runtime credential, schema migration или permission token. Future execution трябва изрично да проверява test ref и да отказва protected production ref.
+
+Version difference между new test `17.12.0.002` и проверения production `17.11.0.003` се пази като integration gate. Не е извършен production upgrade; не се обявява platform parity. Миграциите трябва да се проектират за проверената съвместима PG17 основа, а точната target/config разлика да се затвори преди promotion.
+
+**CURRENT NEXT:** подготовка на конкретен versioned staging foundation migration/config diff по проверения catalog и одобрените правила: least privilege, private avatar boundary, canonical context/18+ eligibility, protected request/pair/block/read/action boundaries. Първо reviewable локален diff и acceptance tests; после отделно Owner разрешение за точните mutations в `nomdvyuayltakypqpcrp`. Самото create approval не разрешава DDL, real/test users, seeded data, Auth policy changes или release. B1–B8 решенията не са одобрени с този create checkpoint.

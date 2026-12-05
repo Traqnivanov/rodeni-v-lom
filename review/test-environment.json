@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "purpose": "Identity and guard metadata for the empty V1 test target; not credentials or execution permission",
+  "verified_date": "2026-12-05",
+  "environment": "test",
+  "project_ref": "nomdvyuayltakypqpcrp",
+  "project_name": "rodeni-v-lom-v1-test",
+  "organization_id": "wdhwmrdtancxhmnwdayv",
+  "region": "eu-central-1",
+  "control_status": "ACTIVE_HEALTHY",
+  "reported_database_version": "17.12.0.002",
+  "organization_plan": "free",
+  "creation_quote": {
+    "amount": 0,
+    "recurrence": "monthly"
+  },
+  "empty_application_baseline": {
+    "public_tables": 0,
+    "migrations": 0,
+    "edge_functions": 0
+  },
+  "protected_production_ref": "mqilvavuzbsscsfhtuub",
+  "runtime_fallback_to_production_allowed": false,
+  "remote_schema_data_auth_storage_changes_authorized": false,
+  "production_changes_authorized": false
+}

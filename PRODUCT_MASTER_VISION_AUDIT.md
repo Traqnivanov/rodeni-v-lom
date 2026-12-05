@@ -10301,3 +10301,6 @@ R.E. проверява допустим accepted човек с реална Gui
 
 
 **C0 TEST-TARGET QUOTE — 05.12.2026:** Owner потвърди Popitai Lom / `wdhwmrdtancxhmnwdayv` само за cost/availability. Provider quote за project е 0/month; proposed `rodeni-v-lom-v1-test` не е в listing. Няма create/confirm_cost/upgrade или mutations. Следва отделно Owner create решение за празен test project в eu-central-1; readiness и reviewed execution diff са последващи gates. Не превръщай organization selection или нулевата quote в permission за writes/production.
+
+
+**EMPTY TEST PROJECT CHECKPOINT — 05.12.2026 (OWNER CREATE PERMISSION, НЕ PRODUCT/MIGRATION APPROVAL):** след точния въпрос Owner „Да“ разреши само празен `rodeni-v-lom-v1-test` в Popitai Lom/eu-central-1 при quoted 0/month. Project `nomdvyuayltakypqpcrp` е създаден и verified ACTIVE_HEALTHY, public tables/migrations/Edge Functions empty; organization остава free. Няма V1 DDL/data/Auth/Storage changes, real data clone, paid upgrade или production mutation. `review/test-environment.json` пази target/guard; State §1B NEXT е локален reviewable foundation/config diff + acceptance tests преди отделно execution approval. B1–B8, visual/security/release gates остават; create approval не ги заменя.
