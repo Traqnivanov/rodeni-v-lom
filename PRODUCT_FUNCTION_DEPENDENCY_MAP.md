@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 04.12.2026 (review branch):** §§127–135 са логически одобрени; §135 затваря ordinary-user recovery след interruption/relogin без cross-account draft или auto replay, session lifetime/„Запомни ме“ остава нерешено. Одитът на посоката не отменя тези решения и не активира по-старите предложения. State §1B е единственият оперативен CURRENT NEXT: ограничен изпълнителски пакет за свързан community review flow; R.E./progressive context/Owner-safety остават в whole-project scope. Future notification/Services са отделни. Review-only; няма backend/visual PASS, main promotion или Supabase permission.
+> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–135 не са променени. Package A е разрешен за свързана локална review реализация; state/flow доказателствата са в `review/package-a-verification.md`. Нови продуктови политики не са добавени. State §1B държи CURRENT NEXT: Owner review/поправки → B реални blockers → C отделно backend/security разрешение → D финален visual QA. Progressive/Owner-safety не отпадат. Simulator PASS не доказва real eligibility/permissions/RLS/Auth, mobile/Owner visual или release PASS.
 
 ## 1. Защо съществува този файл
 

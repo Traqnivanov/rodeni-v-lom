@@ -1,5 +1,8 @@
 # WORK audit — logical completeness на community пътеката
 
+> **Implementation checkpoint 05.12.2026:** първоначалният одит по-долу е историческа оценка преди Package A. Двете демота вече са свързани с общ local state в registered review. Текущите runtime evidence/limitations са в `review/package-a-verification.md`; real backend/whole-project gaps остават. Това уточнение не превръща стар audit finding в нов продуктов договор.
+
+
 **Дата:** 03.12.2026; актуализирано 04.12.2026  
 **Среда:** `work/registered-onboarding-review`  
 **Worked / analysed by:** WORK CONTROLLER.  

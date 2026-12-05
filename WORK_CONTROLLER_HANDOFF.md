@@ -1,5 +1,16 @@
 # WORK CONTROLLER HANDOFF — „Родени в Лом“
 
+## CURRENT OVERRIDE — 05.12.2026 — PACKAGE A СВЪРЗАН REGISTERED REVIEW
+
+Owner разреши продължаване след implementation plan и защитения handoff с „Сега вече имаш, вс за да продължиш“. WORK реализира Package A върху двете налични демота: общ local state, четири секции, независими нужди/Пътувам, requests/accepted-only чат и recovery симулации. Това не е нов backend или product policy approval. Основата е `5014eaf8c2adf5ec946d2da9a1d1d4a1527f146d` в `work/registered-onboarding-review`.
+
+**Evidence:** `review/package-a-verification.md`; 13 автоматизирани scenario groups и browser flow проверки. Embedded narrow layouts не са real-device или Owner mobile visual PASS.
+
+**CURRENT NEXT:** единен Owner review и bounded corrections в същия flow → B действителни blockers по `review/community-implementation-plan.md` → C отделно backend/security разрешение → D final polish/QA. Не отваряй отново §§123/125–135 и не започвай Screen 1 отначало. Останалите overrides са исторически, когато NEXT противоречи на този и State §1B.
+
+**Защитено:** main `0c281f18ba58d04d18759fc1e038cf227bca9b45`, Screen 1 `6cce5f45a579265405b7bed8caabfb2a578ed9c0`, live `index.html`, Supabase. Частният onboarding review Site е preview surface, не production сайта. Няма final visual freeze, working backend, real communication или release approval.
+
+
 **Актуален override:** 04.12.2026; основният исторически handoff е от 20.09.2026.
 **Проект:** `Traqnivanov/rodeni-v-lom`  
 **Работна линия:** `work/registered-onboarding-review`; `main` не е цел за промени.
@@ -7,7 +18,7 @@
 
 ---
 
-## CURRENT OVERRIDE — 04.12.2026 — §135 ОДОБРЕН, ПРОВЕРКА НА ПОСОКАТА
+## HISTORICAL OVERRIDE — 04.12.2026 — §135 ОДОБРЕН, ПРОВЕРКА НА ПОСОКАТА
 
 Owner прие recovery договора и изрично поиска цялостна документационна проверка за отклонение. Master §135 пази точното одобрение. State §1B е консолидиран: следвай него, не старите CURRENT/NEXT по-долу. Историческите одобрения остават валидни в своя обхват, но старият им NEXT не е текущ.
 
