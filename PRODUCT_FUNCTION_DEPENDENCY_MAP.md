@@ -5,7 +5,7 @@
 **Обхват:** продуктова логика, UX, privacy, safety, flow и зависимости преди решение
 **Не е:** нова продуктова спецификация, заместител на Master-а или разрешение за implementation
 
-> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–136 остават валидни. Package A/§136 е simulator evidence; B/C WORK подготовката е в `review/community-implementation-plan.md` §§8–14, с осем remaining groups и C0–C5/D/E gates. Password 12 chars, staff role boundaries и request/permission rules не се отварят наново. Session values/Travel search cardinality/останалите предложения не са approved. State §1B държи CURRENT NEXT: отделно разрешен C0 read-only project inventory преди named test target/execution; никакви Supabase mutations, promotion или backend/visual PASS от този planning checkpoint.
+> **CURRENT SYNC 05.12.2026 (registered review):** Master §§123/125–136 остават валидни. Package A/§136 е simulator evidence; B/C WORK подготовката е в `review/community-implementation-plan.md` §§8–14, с осем remaining groups и C0–C5/D/E gates. Password 12 chars, staff role boundaries и request/permission rules не се отварят наново. Session values/Travel search cardinality/останалите предложения не са approved. State §1B държи CURRENT NEXT: C0 read-only вече е разрешен, но PARTIAL/BLOCKED; dashboard sign-in и продължаване на същия scope преди named test target/execution; никакви Supabase mutations, promotion или backend/visual PASS от този planning checkpoint.
 
 ## 1. Защо съществува този файл
 

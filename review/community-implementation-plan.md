@@ -1,7 +1,7 @@
 # WORK предложение — свързано довършване на community продукта
 
 **Дата:** 04.12.2026
-**Статус — 05.12.2026:** B preparation и C technical package са подготвени в §§8–14 като WORK предложение; следва отделно разрешен C0 read-only preflight. Package A е разрешен от Owner за review и реализиран като общ локален simulator върху наличните две демота; evidence: `review/package-a-verification.md`. B/C/D са delivery план с неизменени отделни decision/release gates, не blanket implementation/backend/production approval.
+**Статус — 05.12.2026:** B preparation и C technical package са подготвени в §§8–14 като WORK предложение; C0 вече е разрешен от Owner, но е PARTIAL/BLOCKED; виж `review/supabase-v1-readiness.md` C0. Package A е разрешен от Owner за review и реализиран като общ локален simulator върху наличните две демота; evidence: `review/package-a-verification.md`. B/C/D са delivery план с неизменени отделни decision/release gates, не blanket implementation/backend/production approval.
 **Baseline:** `work/registered-onboarding-review` @ `8fda465c897d800c4b54bc0d3d2d3c7464f168b5`.
 **Основа:** State §1B, Dependency Map, Master §§43/48/51–57/60–90/115–136 и `review/community-logical-completeness-audit.md`.
 
@@ -204,7 +204,7 @@ Block/restriction/expiry се проверяват при действие, до
 | D — coordinated integration + polish | Controlled Screen 1 integration от protected current candidate към същия adapter; всеки public/auth/registered state, 360/390/412, keyboard/focus/touch/contrast; privacy notice/consent copy спрямо approved scope. | Real end-to-end + отделни security/technical/visual evidence; известни ограничения и rollback rehearsal. |
 | E — official merge/release | Един точен commit/build + schema/config version, deployment/rollback order и Owner разрешение. | Source merge, DB migration и hosting deployment са три различни операции. Нито една не е подразбираща се последица от другата. |
 
-C0 е следващото конкретно външно действие, но още не е разрешено. Местният executor в тази проверка няма открити `docker`/`supabase` CLI команди; не е стартиран local backend. Не се симулира server/security PASS и не се инсталират/създават среди по предположение. Изборът local stack или отделен hosted test project се прави след проверка на възможностите/разрешението; няма автоматичен paid upgrade или deployment в стария production project.
+C0 е разрешен с последващото Owner „Да“; текущият PARTIAL/BLOCKED резултат и точният access blocker са в `review/supabase-v1-readiness.md` C0. Това не разрешава C1 или repair mutations. Местният executor в тази проверка няма открити `docker`/`supabase` CLI команди; не е стартиран local backend. Не се симулира server/security PASS и не се инсталират/създават среди по предположение. Изборът local stack или отделен hosted test project се прави след проверка на възможностите/разрешението; няма автоматичен paid upgrade или deployment в стария production project.
 
 ## 12. Единна матрица за реалните проверки
 
@@ -249,4 +249,4 @@ Synthetic fixtures се създават САМО в изолираната test
 - [Supabase Storage buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals): public URL download не се защитава от read RLS; private access и signed-link expiry са различни механизми. Не се обещава незабавно отнемане на вече свален/кеширан файл.
 - [NSI EKATTE territorial units](https://www.nsi.bg/nrnm/ekatte/territorial-units): официалният списък съдържа locality код, име, транслитерация и municipality код/име; кандидат за national Root mapping без координатен/km проект. Release/version/licence и import diff се проверяват преди реално използване; няма извършен import.
 
-**CURRENT NEXT за този пакет:** отделно разрешение за **C0 read-only preflight** на известния Supabase project: metadata/schema/policies/auth/storage capabilities и test-environment избор; без SQL/data/config writes, restore, user/message creation, raw private row export или promotion. След C0 се представя точният разрешим test target и mutation diff; B решенията се затварят там, където реално блокират feature, без повторно отваряне на одобрените договори.
+**CURRENT NEXT за този пакет:** C0 read-only е разрешен от Owner „Да“, частично изпълнен и BLOCKED; evidence е в `review/supabase-v1-readiness.md` C0. След Owner dashboard sign-in WORK продължава същия read-only scope, без повторно одобрение. Restore/password/config changes не са разрешени. Named isolated target и migration/config/frontend diff се предлагат след проверим current baseline; C1–C5/D/E не са стартирани.

@@ -1,5 +1,8 @@
 # WORK audit — Supabase V1 readiness after restore
 
+> **CURRENT C0 — 05.12.2026:** Owner разреши само read-only preflight с „Да“. Резултатът е **PARTIAL / BLOCKED**, не schema/security PASS. Control API reports ACTIVE_HEALTHY, но SQL/catalog/migrations връщат 28P01; issues checks са unavailable с hibernated reason. Подробният текущ резултат е в края на този файл. Историческите schema/count/security findings от 16.11 по-долу не са преудостоверени.
+
+
 **Дата:** 16.11.2026  
 **Проект:** `rodeni-v-lom` / `mqilvavuzbsscsfhtuub`  
 **Обхват:** read-only catalog, migrations, policies and Supabase security/health advisors; последваща ограничена защитна миграция по изрично Owner одобрение.  
@@ -42,3 +45,40 @@
 ## Review prototype boundary
 
 `prototype-for-you-need-review.html` симулира UI клоновете без auth, база или реален match. Неговите demo имена и причини не доказват Supabase eligibility. JS syntax мина локално; визуален 360/390/412 PASS не е даден, понеже локалният браузър отказа file URL. Следва преглед през разрешен review адрес/среда.
+
+
+## C0 read-only preflight — 05.12.2026
+
+**Разрешение:** Owner „Да“ в отговор на точния read-only scope за `rodeni-v-lom` / `mqilvavuzbsscsfhtuub`. Няма ново разрешение за migrations, config/data writes, restore, reset-password, cost confirmation, project/branch creation или production.
+
+**Резултат:** PARTIAL / BLOCKED. Извършена е metadata проверката по достъпните пътища, но няма пълен актуален schema/policy/auth-config/storage fingerprint или избран и разрешен isolated test target. Не се продължава към C1 чрез догадки.
+
+| Проверка | Реално наблюдение | Сила на доказателството |
+|---|---|---|
+| Project control API, повторен read | `rodeni-v-lom`, `mqilvavuzbsscsfhtuub`, eu-central-1, reported ACTIVE_HEALTHY, reported Postgres `17.6.1.166` | Control-plane metadata; не доказва SQL readiness, текущи patches или security PASS. |
+| Organization | `wdhwmrdtancxhmnwdayv`, plan free / tier_free | Планът е потвърден; няма платен upgrade, друга организация или cost confirmation. |
+| Development branches | Празен списък | Не е намерен съществуващ branch на този project; не е създавана среда. |
+| Edge Functions | Празен списък | Няма listed deployed Edge Functions на този project. |
+| Table/column inventory | `list_tables` → FATAL 28P01 за `supabase_read_only_user` | Схемата/колоните/RLS не могат да бъдат актуално потвърдени. |
+| Migration inventory | `list_migrations` → FATAL 28P01 за `postgres` | Нито броят, нито актуалният ledger/hotfix са преудостоверени. |
+| Една bounded catalog SELECT проверка | `current_database/current_user/server_version` + public table metadata count → същата 28P01 за `postgres` | Заявката не стигна до catalog result. Няма data mutation, private table reads или fingerprint от нея. |
+| Issues/advisors | security/performance/health checks всички `unavailable`, reason hibernated/wake-on-supported-request; issues list е празен | Празният issues list НЕ е липса на findings. Няма security/health PASS. Не е изпълняван restore. |
+| Публични Auth settings, HTTP GET | 200; email provider enabled, signup enabled, email autoconfirm false | Email provider/confirmation публични флагове са наблюдавани. Не доказва signup/confirmation/reset flow, password minimum, SMTP delivery, MFA или session settings. Няма изпратено писмо или създаден user. |
+| Repo publishable key | Съвпада с enabled modern publishable key от project metadata; legacy anon е също listed enabled | Key values/JWTs не се записват в този отчет. Не е извличан secret/service-role key. |
+| Anonymous OpenAPI metadata route | 401, message `Secret API key required` | Само schema-document endpoint refusal; не е тест за row-level защита и не доказва, че приложните REST endpoints са спрени. Не е добавян secret key или пробиван auth boundary. |
+| Dashboard fallback | Redirect към sign-in; няма browser session | Не са проверени authenticated dashboard settings/status. Няма неуспешен password login, CAPTCHA или bot-block evidence. |
+
+**Sanitized observation fingerprint (не DB schema hash):** `a8680c23497a97df8308b0cfe76913896d14acc6dbda121019becafb8dd7a516`. Покрива горните избрани metadata/status observations, без credentials, user rows или private object paths. `ACTIVE_HEALTHY` и hibernated/advisor/SQL errors са запазени като противоречиви сигнали; причината остава непотвърдена. Не се твърди нито „цялата база е спряна“, нито „проектът е готов“.
+
+### Какво остава непроверено
+
+Current schema/constraints/policies/grants/function bodies, deployed view security_invoker, exact migration ledger, Auth password/session/MFA/redirect configuration, Storage buckets/access, Realtime publication/policies, backup/restore capability и реален anon/ordinary authorization. Historical counts от 16.11 не се използват като днешни counts. Не са извличани profile/message/Auth user редове; не са правени SQL writes, role/password resets, restore/pause, project/branch creation или настройки.
+
+### Точно продължаване
+
+1. Owner влиза в Supabase dashboard през предоставения browser handoff; само вход, без Restore/Reset password/config changes. Browser/platform account login не е DB password repair.
+2. WORK продължава вече разрешения C0 през authenticated dashboard: сверява project status и metadata/config allowlist без secret values. Ако достъпът действително се промени, има основание за една нова bounded read проверка; няма цикъл от същите SQL грешки без нов факт.
+3. Ако е необходимо restore, DB credential reset или друго външно действие, описва конкретната причина/target/effect и иска отделно разрешение. Не поправя production за удобство на теста.
+4. След достъпен актуален baseline: named isolated test target + конкретен migration/config/frontend diff за execution approval. Free plan и празен branch list сами не разрешават нов project, branch или разход. Local stack не е наличен като проверена runtime алтернатива в текущия executor.
+
+Този C0 резултат не променя Master §§123/125–136, A/§136 демото или B1–B8 продуктови статути. Текущият blocker е operational access/baseline verification, не повод за нов общ продуктов одит.
